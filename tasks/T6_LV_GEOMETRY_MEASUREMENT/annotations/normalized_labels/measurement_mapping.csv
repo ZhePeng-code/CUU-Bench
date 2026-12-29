@@ -1,0 +1,7 @@
+﻿calc,name_zh,phase,unit_source_assumed,to_mm_rule,keypoints_rule,note
+IVSd,室间隔舒张末期厚度,ED,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列
+LVIDd,左室舒张末期内径,ED,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列
+LVPWd,左室后壁舒张末期厚度,ED,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列
+IVSs,室间隔收缩末期厚度,ES,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列
+LVIDs,左室收缩末期内径,ES,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列
+LVPWs,左室后壁收缩末期厚度,ES,cm（provisional，待核）,value_mm = CalcValue × 10; round 4,"x=X/Width, y=Y/Height（原像素坐标→[0,1]）；两行端点 [X1,Y1],[X2,Y2]",Calc 名称与 d/s 后缀源于原始列；相位映射 d→ED、s→ES；原始未给单位列

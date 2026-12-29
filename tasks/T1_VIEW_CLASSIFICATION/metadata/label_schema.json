@@ -1,0 +1,285 @@
+{
+  "label_schema_version": "T1_LABEL_SCHEMA_v1.1.0",
+  "class_set_version": "T1_10CLASS_TARGET_B",
+  "mapping_version": "T1_VIEW_MAPPING_v1.0.0",
+  "task_id": "VIEW_CLASSIFICATION",
+  "n_classes": 10,
+  "classes": [
+    {
+      "code": "PLAX",
+      "name_zh": "胸骨旁长轴切面",
+      "name_en": "Parasternal Long-Axis View",
+      "definition": "胸骨旁长轴切面（Parasternal Long-Axis View）。",
+      "option_value": "胸骨旁长轴切面（PLAX）",
+      "included": true
+    },
+    {
+      "code": "PMPALA",
+      "name_zh": "肺动脉主干长轴切面",
+      "name_en": "Pulmonary Main Pulmonary Artery Long Axis View",
+      "definition": "肺动脉主干长轴切面（Pulmonary Main Pulmonary Artery Long Axis View）；英文全称据 EV9V raw/README.md §Dataset Structure 9 类表原文核实。",
+      "option_value": "肺动脉主干长轴切面（PMPALA）",
+      "included": true,
+      "name_en_evidence": "EV9V raw/README.md §Dataset Structure 9 类表原文：PMPALA | Pulmonary Main Pulmonary Artery Long Axis View"
+    },
+    {
+      "code": "PSAX_MV",
+      "name_zh": "胸骨旁短轴二尖瓣水平切面",
+      "name_en": "PSAX at Mitral Valve Level",
+      "definition": "胸骨旁短轴二尖瓣水平切面。",
+      "option_value": "胸骨旁短轴二尖瓣水平切面（PSAX_MV）",
+      "included": true
+    },
+    {
+      "code": "PSAX_PM",
+      "name_zh": "胸骨旁短轴乳头肌水平切面",
+      "name_en": "PSAX at Papillary Muscle Level",
+      "definition": "胸骨旁短轴乳头肌水平切面。",
+      "option_value": "胸骨旁短轴乳头肌水平切面（PSAX_PM）",
+      "included": true
+    },
+    {
+      "code": "PSAX_APICAL",
+      "name_zh": "胸骨旁短轴心尖水平切面",
+      "name_en": "PSAX at Apical Level",
+      "definition": "胸骨旁短轴心尖水平切面；不是心尖窗切面。",
+      "option_value": "胸骨旁短轴心尖水平切面（PSAX_APICAL）",
+      "included": true
+    },
+    {
+      "code": "A4C",
+      "name_zh": "心尖四腔心切面",
+      "name_en": "Apical Four-Chamber View",
+      "definition": "心尖四腔心切面。",
+      "option_value": "心尖四腔心切面（A4C）",
+      "included": true
+    },
+    {
+      "code": "A5C",
+      "name_zh": "心尖五腔心切面",
+      "name_en": "Apical Five-Chamber View",
+      "definition": "心尖五腔心切面。",
+      "option_value": "心尖五腔心切面（A5C）",
+      "included": true
+    },
+    {
+      "code": "SC4C",
+      "name_zh": "剑突下四腔心切面",
+      "name_en": "Subcostal Four-Chamber View",
+      "definition": "剑突下四腔心切面。",
+      "option_value": "剑突下四腔心切面（SC4C）",
+      "included": true
+    },
+    {
+      "code": "A2C",
+      "name_zh": "心尖二腔心切面",
+      "name_en": "Apical Two-Chamber View",
+      "definition": "心尖二腔心切面。",
+      "option_value": "心尖二腔心切面（A2C）",
+      "included": true
+    },
+    {
+      "code": "A3C",
+      "name_zh": "心尖三腔心（心尖长轴）切面",
+      "name_en": "Apical Three-Chamber / Apical Long-Axis View",
+      "definition": "心尖三腔心（心尖长轴）切面。",
+      "option_value": "心尖三腔心（心尖长轴）切面（A3C）",
+      "included": true
+    }
+  ],
+  "class_codes_ordered": [
+    "PLAX",
+    "PMPALA",
+    "PSAX_MV",
+    "PSAX_PM",
+    "PSAX_APICAL",
+    "A4C",
+    "A5C",
+    "SC4C",
+    "A2C",
+    "A3C"
+  ],
+  "option_configuration": {
+    "letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ],
+    "option_value_format": "中文切面名称（CLASS_CODE）",
+    "option_value_examples": {
+      "PLAX": "胸骨旁长轴切面（PLAX）",
+      "PMPALA": "肺动脉主干长轴切面（PMPALA）",
+      "PSAX_MV": "胸骨旁短轴二尖瓣水平切面（PSAX_MV）",
+      "PSAX_PM": "胸骨旁短轴乳头肌水平切面（PSAX_PM）",
+      "PSAX_APICAL": "胸骨旁短轴心尖水平切面（PSAX_APICAL）",
+      "A4C": "心尖四腔心切面（A4C）",
+      "A5C": "心尖五腔心切面（A5C）",
+      "SC4C": "剑突下四腔心切面（SC4C）",
+      "A2C": "心尖二腔心切面（A2C）",
+      "A3C": "心尖三腔心（心尖长轴）切面（A3C）"
+    },
+    "per_sample_options": "每条样本完整包含全部 10 个候选类别，不删除干扰项",
+    "per_sample_randomization": true,
+    "option_randomization_seed": 20261227,
+    "option_randomization_rule": "rng = Python random.Random(int.from_bytes(sha256(f'{seed}|{sample_id}').digest()[:8], 'big')); perm = shuffled(10 classes); options = {A-J: 中文名（代码）}; target.answer = 位置(target.class_code)",
+    "render_rule": "按 option_order 渲染 A-J；options[target.answer] 解析出的 CLASS_CODE 必须等于 target.class_code"
+  },
+  "raw_to_unified_mapping": [
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PLHLA",
+      "unified_code": "PLAX",
+      "status": "mapped",
+      "note": "EV9V raw/README.md: Parasternal Long Axis View"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PASA",
+      "unified_code": null,
+      "status": "excluded",
+      "reason_code": "psax_general_label_level_unspecified_in_ev9v_fine_taxonomy",
+      "note": "EV9V 将 PSAX 细分为 PMVLSA/PPMLSA/PMASA 三个水平（即 T1 的 PSAX_MV/PSAX_PM/PSAX_APICAL，T1 采用 EV9V 这套细分标签）；PASA 仅标为 Parasternal Short Axis View、未注层面，无法确定属于哪一具体水平，不能猜测映射也不设 PSAX_GENERAL，故排除 EV9V 的 PASA 切面"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PMPALA",
+      "unified_code": "PMPALA",
+      "status": "mapped",
+      "note": "保留 EV9V 原始类别代码 PMPALA；英文全称 Pulmonary Main Pulmonary Artery Long Axis View（据 EV9V raw/README.md §Dataset Structure 9 类表原文核实）"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PMVLSA",
+      "unified_code": "PSAX_MV",
+      "status": "mapped",
+      "note": "EV9V 细分标签：Parasternal Short Axis View at Mitral Valve Level"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PPMLSA",
+      "unified_code": "PSAX_PM",
+      "status": "mapped",
+      "note": "EV9V 细分标签：Parasternal Short Axis View at Papillary Muscle Level"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "PMASA",
+      "unified_code": "PSAX_APICAL",
+      "status": "mapped",
+      "note": "EV9V 细分标签：Parasternal Short Axis View at Apical Level"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "A4C",
+      "unified_code": "A4C",
+      "status": "mapped"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "A5C",
+      "unified_code": "A5C",
+      "status": "mapped"
+    },
+    {
+      "source_dataset": "EV9V",
+      "raw_label": "SC4C",
+      "unified_code": "SC4C",
+      "status": "mapped"
+    },
+    {
+      "source_dataset": "CAMUS",
+      "raw_label": "2CH",
+      "unified_code": "A2C",
+      "status": "mapped",
+      "note": "文件名/官方 README: apical 2-chamber"
+    },
+    {
+      "source_dataset": "CAMUS",
+      "raw_label": "4CH",
+      "unified_code": "A4C",
+      "status": "mapped",
+      "note": "文件名/官方 README: apical 4-chamber"
+    },
+    {
+      "source_dataset": "SegRWMA",
+      "raw_label": "A2C",
+      "unified_code": "A2C",
+      "status": "mapped",
+      "note": "仅 2D B-mode 子集；文件名视图标记"
+    },
+    {
+      "source_dataset": "SegRWMA",
+      "raw_label": "A3C",
+      "unified_code": "A3C",
+      "status": "mapped"
+    },
+    {
+      "source_dataset": "SegRWMA",
+      "raw_label": "A4C",
+      "unified_code": "A4C",
+      "status": "mapped"
+    },
+    {
+      "source_dataset": "EchoNet-Dynamic",
+      "raw_label": "A4C_CINE",
+      "unified_code": "A4C",
+      "status": "mapped_dataset_defined",
+      "note": "官方数据页：全库 10,030 条 apical-4-chamber cine；无逐样本切面列"
+    },
+    {
+      "source_dataset": "EchoNet-LVH",
+      "raw_label": "PLAX_CINE",
+      "unified_code": "PLAX",
+      "status": "mapped_dataset_defined",
+      "note": "官方数据页：全库 12,000 条 parasternal-long-axis cine；无逐样本切面列"
+    },
+    {
+      "source_dataset": "EchoVQA",
+      "raw_label": "A4C_Good/A4C_Medium/A4C_Not_Good/Not_A4C/Lung_Artifact/A2C_Good/A4C_No_*",
+      "unified_code": null,
+      "status": "isolated_unresolved",
+      "reason_code": "mixed_view_quality_labels_license_unclear_upstream_unclear",
+      "note": "逐样本审计未通过：标签为切面+质量+结构可见性混合类；无 LICENSE；own 上游/患者键不明；不得从 QA 文本或模型输出反推切面"
+    }
+  ],
+  "psax_label_source_and_exclusion_reason": {
+    "fine_grained_source_dataset": "EV9V",
+    "fine_grained_raw_to_unified": {
+      "PMVLSA": "PSAX_MV",
+      "PPMLSA": "PSAX_PM",
+      "PMASA": "PSAX_APICAL"
+    },
+    "other_sources_with_psax_fine_labels": [],
+    "note": "EV9V 的 PSAX 划分较细：PMVLSA（二尖瓣水平）→PSAX_MV、PPMLSA（乳头肌水平）→PSAX_PM、PMASA（心尖水平）→PSAX_APICAL；T1 的三个 PSAX 层面类别即采用 EV9V 的这套细分标签（EV9V 是本数据集唯一提供 PSAX 细分层面的来源，其余四个来源不含 PSAX 样本）。EV9V 同时保留的 PASA 仅标注为 Parasternal Short Axis View、未注明具体层面，无法确定属于上述哪一层面，不能猜测映射到任一层，也不另设 PSAX_GENERAL（闭集 10 类硬约束），因此排除 EV9V 的 PASA 切面（269 视频 / 37,248 帧）。",
+    "counts_excluded": {
+      "EV9V_PASA_videos": 269,
+      "EV9V_PASA_frames": 37248
+    }
+  },
+  "excluded_categories_not_allowed": [
+    {
+      "code": "PSAX_GENERAL",
+      "status": "forbidden",
+      "note": "明确不包含；T1 的 PSAX 三层面类别采用 EV9V 细分标签（PMVLSA→PSAX_MV、PPMLSA→PSAX_PM、PMASA→PSAX_APICAL）；EV9V 中未注层面的泛指 PASA 切面无法归入具体层面，直接排除，不设 PSAX_GENERAL"
+    }
+  ],
+  "source_full_name_notes": {
+    "PLAX": "Parasternal Long-Axis View",
+    "PMPALA": "Pulmonary Main Pulmonary Artery Long Axis View（已按 EV9V raw/README.md §Dataset Structure 原文核实；统一代码保留 EV9V 原始代码 PMPALA）",
+    "PSAX_MV": "PSAX at Mitral Valve Level（原始出处：EV9V PMVLSA，Parasternal Short Axis View at Mitral Valve Level）",
+    "PSAX_PM": "PSAX at Papillary Muscle Level（原始出处：EV9V PPMLSA，Parasternal Short Axis View at Papillary Muscle Level）",
+    "PSAX_APICAL": "PSAX at Apical Level（原始出处：EV9V PMASA，Parasternal Short Axis View at Apical Level）；不是心尖窗切面",
+    "A4C": "Apical Four-Chamber View",
+    "A5C": "Apical Five-Chamber View",
+    "SC4C": "Subcostal Four-Chamber View",
+    "A2C": "Apical Two-Chamber View",
+    "A3C": "Apical Three-Chamber / Apical Long-Axis View"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "task_id": "ANATOMY_GROUNDING",
+  "stage": "Stage 1",
+  "sources": [
+    "CAMUS",
+    "EchoNet-Dynamic"
+  ],
+  "counts": {
+    "samples": 26023,
+    "by_source": {
+      "CAMUS": 6000,
+      "EchoNet-Dynamic": 20023
+    },
+    "by_split": {
+      "train": 19702,
+      "test": 3150,
+      "val": 3171
+    }
+  },
+  "camus": {
+    "images_processed": 2000,
+    "images_missing": 0,
+    "mask_unexpected_values": 0,
+    "mask_noninteger": 0,
+    "missing_class_cases": 0,
+    "samples": 6000,
+    "by_split": {
+      "train": 4800,
+      "test": 600,
+      "val": 600
+    },
+    "by_class": {
+      "LV_cavity": 2000,
+      "Myocardium": 2000,
+      "LA": 2000
+    },
+    "bbox_w": {
+      "min": 0.0683,
+      "max": 0.7074,
+      "median": 0.2698
+    },
+    "bbox_h": {
+      "min": 0.0084,
+      "max": 0.9144,
+      "median": 0.4658
+    },
+    "split_patients": {
+      "train": 400,
+      "val": 50,
+      "test": 50
+    },
+    "patient_dirs": 500,
+    "split_map_patients": 500,
+    "patients_missing_split": [],
+    "split_missing_dir": []
+  },
+  "echonet_dynamic": {
+    "fl_rows": 10030,
+    "zip_avi": 10030,
+    "vt_rows": 425010,
+    "vt_videos": 10025,
+    "vt_videos_not_in_fl": 1,
+    "vt_frames_not_in_fl": 2,
+    "vt_frames": 20048,
+    "oob_frames": 25,
+    "oob_videos": 22,
+    "frames_valid": 20023,
+    "by_split": {
+      "val": 2571,
+      "train": 14902,
+      "test": 2550
+    },
+    "video_missing_zip": 0,
+    "frame_out_of_range": 0,
+    "bbox_w": {
+      "min": 0.0794,
+      "max": 0.883,
+      "median": 0.2684
+    },
+    "bbox_h": {
+      "min": 0.2413,
+      "max": 0.9557,
+      "median": 0.4659
+    }
+  },
+  "checks": {
+    "duplicate_sample_id": 0,
+    "all_bbox_in_0_1": true,
+    "all_bbox_xmin_lt_xmax_ymin_lt_ymax": true,
+    "camus_patient_split_disjoint": true,
+    "echo_video_cross_split": 0
+  },
+  "limits": [
+    "EchoNet-Dynamic 结构身份依规范 §3 T3 与官方数据页（心内膜边界描记），本地无 README 进一步说明；bbox 由端点包围盒近似，不等同像素 mask。",
+    "EchoNet-LVH 未纳入：仅测量卡尺线端点，非结构轮廓（不伪造 bbox）。",
+    "SegRWMA / U2-Bench 未纳入（语义/来源/许可待核）。",
+    "EchoNet-Dynamic 的 Frame 与 ED/ES 对应关系未在 T3 使用（T4 待核）；CAMUS 官方患者级 400/50/50 已核验。",
+    "CAMUS bbox 为 mask 像素范围（+1 像素边界）；EchoNet-Dynamic bbox 为端点极值（无 +1），两源派生规则不同，已在 bbox_derivation_rules.md 记录，评估时应按源分别报告。"
+  ]
+}

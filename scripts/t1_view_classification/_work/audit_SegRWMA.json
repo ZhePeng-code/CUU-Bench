@@ -1,0 +1,73 @@
+{
+  "source_dataset": "SegRWMA",
+  "source_id": "N03_SEGRWMA",
+  "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N03_SegRWMA/extracted",
+  "wallmotion_modality_image_counts": {
+    "2D": 529,
+    "LVO": 567,
+    "MCE": 568
+  },
+  "wallmotion_modality_image_bytes": {
+    "2D": 9075792673,
+    "LVO": 11055443628,
+    "MCE": 16460793512
+  },
+  "excluded_non_2d_modalities": {
+    "LVO": {
+      "image_series": 567,
+      "reason": "not_2D_B_mode_subset"
+    },
+    "MCE": {
+      "image_series": 568,
+      "reason": "not_2D_B_mode_subset"
+    }
+  },
+  "official_split": null,
+  "self_defined_split": {
+    "granularity": "patient",
+    "seed": 20261227,
+    "protocol": "patients sorted by numeric id, shuffled with Python random.Random(seed); first round(0.70*n) train, next round(0.15*n) val, remainder test; all sequences/frames of a patient stay in one split",
+    "patients_by_split": {
+      "train": 136,
+      "val": 29,
+      "test": 29
+    },
+    "sequences_by_split": {
+      "train": 378,
+      "test": 77,
+      "val": 74
+    }
+  },
+  "patient_count": 194,
+  "sequences_2d": 529,
+  "sequences_extracted": 529,
+  "sequences_failed": [],
+  "expected_samples": null,
+  "extracted_samples": 1587,
+  "raw_label_sequence_counts": {
+    "A2C": 162,
+    "A3C": 180,
+    "A4C": 187
+  },
+  "unified_sample_counts": {
+    "A3C": 540,
+    "A2C": 486,
+    "A4C": 561
+  },
+  "frames_per_series_min": 40,
+  "frames_per_series_max": 329,
+  "raw_shape_observed": [
+    640,
+    480,
+    "T"
+  ],
+  "k_frames": 3,
+  "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2",
+  "orientation_transform": "rot90(arr[:,:,t].T, 2) -> (480,640) uint8 PNG",
+  "elapsed_sec": 274.9,
+  "notes": [
+    "SegRWMA 无官方 train/val/test 划分文件；本任务按患者 ID 以固定种子自建 70/15/15 患者级划分，所有序列与帧继承同一患者 split，不宣称官方 split。",
+    "仅使用 2D B-mode 子集（patient*-2D-*）；LVO 与 MCE 子集不纳入 T1 本轮构建。",
+    "切面标签来自原始文件名中的 A2C/A3C/A4C 标记；2D 子集 529 个文件名全部匹配规则，无 '--'/不确定污染。"
+  ]
+}

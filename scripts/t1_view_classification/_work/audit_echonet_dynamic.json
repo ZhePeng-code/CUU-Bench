@@ -1,0 +1,38 @@
+{
+  "source_dataset": "EchoNet-Dynamic",
+  "source_id": "K02_ECHONET_DYNAMIC",
+  "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K02_EchoNet-Dynamic/EchoNet-Dynamic.zip",
+  "zip_entries_avi": 10030,
+  "filelist_rows": 10030,
+  "raw_label_field": "无逐样本切面列；数据集定义为 apical 4-chamber (A4C) cine videos（官方数据页 + 项目数据卡）",
+  "raw_label_counts": {
+    "A4C_CINE (dataset_defined)": 10030
+  },
+  "official_split_rows": {
+    "val": 1288,
+    "train": 7465,
+    "test": 1277
+  },
+  "official_split_mapping": {
+    "TRAIN": "train",
+    "VAL": "val",
+    "TEST": "test"
+  },
+  "official_split_granularity": "video (hash filename); 本地无患者键",
+  "extracted_samples": 30090,
+  "videos_extracted": 10030,
+  "failures": [],
+  "resolution_distribution": {
+    "112x112": 10030
+  },
+  "frames_stream_vs_csv_mismatch_videos": 0,
+  "frames_stream_vs_csv_mismatch_examples": [],
+  "k_frames": 3,
+  "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N=AVI stream.frames; PyAV seek 到目标帧 PTS 并解码",
+  "elapsed_sec": 200.1,
+  "notes": [
+    "EchoNet-Dynamic 官方数据页说明：10,030 apical-4-chamber echocardiography videos，Stanford；本地 FileList.csv 提供官方 Split（逐视频）与 FPS/NumberOfFrames。",
+    "切面为数据集级固定定义（全库 A4C），无逐样本人工切面标注列；按实施说明 §3.1 在本地视图定义、视频文件、抽帧来源、官方 split 核验后使用。",
+    "帧标签继承自所属 cine 的数据集级 A4C 定义，不代表逐帧人工复核。"
+  ]
+}

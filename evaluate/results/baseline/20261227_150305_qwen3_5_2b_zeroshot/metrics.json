@@ -1,0 +1,238 @@
+{
+  "n_samples": 7932,
+  "n_correct": 765,
+  "labels": [
+    "PLAX",
+    "PMPALA",
+    "PSAX_MV",
+    "PSAX_PM",
+    "PSAX_APICAL",
+    "A4C",
+    "A5C",
+    "SC4C",
+    "A2C",
+    "A3C"
+  ],
+  "accuracy": 0.0964447806354009,
+  "macro_f1": 0.05794780685646524,
+  "weighted_f1": 0.13685190800598707,
+  "macro_recall": 0.10300340615055795,
+  "macro_precision": 0.10060302571082877,
+  "weighted_recall": 0.0964447806354009,
+  "per_class": {
+    "PLAX": {
+      "precision": 0.22413793103448276,
+      "recall": 0.09115426105717368,
+      "f1": 0.12960122699386503,
+      "support": 1854,
+      "predicted_count": 754
+    },
+    "PMPALA": {
+      "precision": 0.024285714285714285,
+      "recall": 0.06439393939393939,
+      "f1": 0.035269709543568464,
+      "support": 264,
+      "predicted_count": 700
+    },
+    "PSAX_MV": {
+      "precision": 0.023076923076923078,
+      "recall": 0.12,
+      "f1": 0.03870967741935484,
+      "support": 150,
+      "predicted_count": 780
+    },
+    "PSAX_PM": {
+      "precision": 0.021151586368977675,
+      "recall": 0.10714285714285714,
+      "f1": 0.03532875368007851,
+      "support": 168,
+      "predicted_count": 851
+    },
+    "PSAX_APICAL": {
+      "precision": 0.034653465346534656,
+      "recall": 0.12962962962962962,
+      "f1": 0.0546875,
+      "support": 216,
+      "predicted_count": 808
+    },
+    "A4C": {
+      "precision": 0.6081794195250659,
+      "recall": 0.09688944934846574,
+      "f1": 0.16715010877447425,
+      "support": 4758,
+      "predicted_count": 758
+    },
+    "A5C": {
+      "precision": 0.020278833967046894,
+      "recall": 0.13333333333333333,
+      "f1": 0.0352035203520352,
+      "support": 120,
+      "predicted_count": 789
+    },
+    "SC4C": {
+      "precision": 0.017639077340569877,
+      "recall": 0.12380952380952381,
+      "f1": 0.030878859857482184,
+      "support": 105,
+      "predicted_count": 737
+    },
+    "A2C": {
+      "precision": 0.02509907529722589,
+      "recall": 0.0867579908675799,
+      "f1": 0.0389344262295082,
+      "support": 219,
+      "predicted_count": 757
+    },
+    "A3C": {
+      "precision": 0.0075282308657465494,
+      "recall": 0.07692307692307693,
+      "f1": 0.013714285714285714,
+      "support": 78,
+      "predicted_count": 797
+    }
+  },
+  "confusion_matrix": [
+    [
+      169,
+      126,
+      195,
+      192,
+      176,
+      166,
+      200,
+      156,
+      158,
+      163
+    ],
+    [
+      24,
+      17,
+      32,
+      27,
+      30,
+      24,
+      19,
+      35,
+      26,
+      30
+    ],
+    [
+      16,
+      9,
+      18,
+      20,
+      18,
+      15,
+      22,
+      11,
+      10,
+      11
+    ],
+    [
+      20,
+      15,
+      20,
+      18,
+      14,
+      16,
+      21,
+      17,
+      18,
+      9
+    ],
+    [
+      23,
+      16,
+      10,
+      22,
+      28,
+      26,
+      20,
+      19,
+      22,
+      30
+    ],
+    [
+      460,
+      473,
+      458,
+      519,
+      487,
+      461,
+      461,
+      449,
+      472,
+      504
+    ],
+    [
+      12,
+      3,
+      11,
+      11,
+      20,
+      13,
+      16,
+      14,
+      13,
+      7
+    ],
+    [
+      5,
+      14,
+      6,
+      12,
+      8,
+      6,
+      12,
+      13,
+      11,
+      18
+    ],
+    [
+      16,
+      27,
+      22,
+      23,
+      21,
+      23,
+      15,
+      19,
+      19,
+      19
+    ],
+    [
+      9,
+      0,
+      8,
+      7,
+      6,
+      8,
+      3,
+      4,
+      8,
+      6
+    ]
+  ],
+  "parse_stats": {
+    "n_total": 7932,
+    "n_parsed_ok": 7731,
+    "n_parse_failed": 201,
+    "n_valid_predictions": 7731,
+    "n_correct": 765,
+    "n_wrong_classification": 6966,
+    "parse_status_counts": {
+      "ok": 7731,
+      "parse_failure": 185,
+      "invalid_answer": 15,
+      "multiple_answers": 1
+    },
+    "parse_failure_note": "解析失败样本不丢弃，以哨兵标签计入预测参与 metrics 计算，指标分母为完整测试集样本数"
+  },
+  "metric_definition": {
+    "labels": "固定 10 类 label_schema.class_codes_ordered，所有实验口径一致",
+    "macro_f1": "sklearn f1_score(average='macro', labels=固定10类, zero_division=0)",
+    "weighted_f1": "sklearn f1_score(average='weighted', labels=固定10类, zero_division=0)",
+    "accuracy": "sklearn accuracy_score，解析失败记为错误",
+    "macro_recall": "sklearn recall_score(average='macro', labels=固定10类, zero_division=0)"
+  }
+}

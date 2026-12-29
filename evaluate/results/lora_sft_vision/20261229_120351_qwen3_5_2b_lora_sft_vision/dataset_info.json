@@ -1,0 +1,129 @@
+{
+  "task_id": "VIEW_CLASSIFICATION",
+  "dataset_version": {
+    "label_schema_version": "T1_LABEL_SCHEMA_v1.1.0",
+    "class_set_version": "T1_10CLASS_TARGET_B",
+    "mapping_version": "T1_VIEW_MAPPING_v1.0.0",
+    "code_commit_or_version": "t1_view_classification_build_v1.2.0",
+    "build_timestamp": "2026-12-27T13:02:02+08:00",
+    "dataset_info_sha256": "375bc7b95d8bb60e0580d1024990b0938fc5aeb02010a31dafd70cfbd2f7bb65",
+    "label_schema_sha256": "6a3104f26acadef8ea908a044b6aa02921ffa505a868f5f6b963bb2c0cd86d3b",
+    "test_file": "/data/pz/CUU-Bench-Tasks/tasks/T1_VIEW_CLASSIFICATION/data/test.jsonl",
+    "test_file_sha256": "cf632397274ca3e10000be2401b0ee86bc896ca523a48f18b5aeb00bc92ba26c"
+  },
+  "n_test_samples": 7932,
+  "labels": [
+    "PLAX",
+    "PMPALA",
+    "PSAX_MV",
+    "PSAX_PM",
+    "PSAX_APICAL",
+    "A4C",
+    "A5C",
+    "SC4C",
+    "A2C",
+    "A3C"
+  ],
+  "class_distribution": {
+    "PLAX": 1854,
+    "PMPALA": 264,
+    "PSAX_MV": 150,
+    "PSAX_PM": 168,
+    "PSAX_APICAL": 216,
+    "A4C": 4758,
+    "A5C": 120,
+    "SC4C": 105,
+    "A2C": 219,
+    "A3C": 78
+  },
+  "source_distribution": {
+    "CAMUS": 300,
+    "EV9V": 2541,
+    "EchoNet-Dynamic": 3831,
+    "EchoNet-LVH": 1029,
+    "SegRWMA": 231
+  },
+  "source_x_class": {
+    "CAMUS": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 150,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 150,
+      "A3C": 0
+    },
+    "EV9V": {
+      "PLAX": 825,
+      "PMPALA": 264,
+      "PSAX_MV": 150,
+      "PSAX_PM": 168,
+      "PSAX_APICAL": 216,
+      "A4C": 693,
+      "A5C": 120,
+      "SC4C": 105,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "EchoNet-Dynamic": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 3831,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "EchoNet-LVH": {
+      "PLAX": 1029,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 0,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "SegRWMA": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 84,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 69,
+      "A3C": 78
+    }
+  },
+  "answer_letter_distribution": {
+    "A": 835,
+    "B": 786,
+    "C": 793,
+    "D": 760,
+    "E": 791,
+    "F": 771,
+    "G": 766,
+    "H": 832,
+    "I": 755,
+    "J": 843
+  },
+  "option_order_patterns": {
+    "A_B_C_D_E_F_G_H_I_J": 7932
+  },
+  "validation": {
+    "n_checked": 7932,
+    "n_errors": 0,
+    "n_images_missing": 0,
+    "errors_preview": []
+  }
+}

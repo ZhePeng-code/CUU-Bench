@@ -1,0 +1,83 @@
+{
+  "source_dataset": "EV9V",
+  "source_id": "N02_EV9V",
+  "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N02_EV9V",
+  "tar_index_source": "reused_existing_local_scan_cache",
+  "tar_index_videos": 5138,
+  "tar_index_total_frames": 910579,
+  "tar_encountered_total_frames": 910579,
+  "tar_encountered_videos": 5138,
+  "expected_samples": 14607,
+  "extracted_samples": 14607,
+  "written_this_run": 14607,
+  "skipped_existing_this_run": 0,
+  "bad_jpeg_members": 0,
+  "bad_jpeg_examples": [],
+  "raw_label_video_counts": {
+    "A4C": 1237,
+    "A5C": 286,
+    "PASA": 269,
+    "PLHLA": 1580,
+    "PMASA": 439,
+    "PMPALA": 453,
+    "PMVLSA": 344,
+    "PPMLSA": 280,
+    "SC4C": 250
+  },
+  "raw_label_video_counts_by_split": {
+    "train": {
+      "A4C": 858,
+      "A5C": 217,
+      "PASA": 212,
+      "PLHLA": 1120,
+      "PMASA": 317,
+      "PMPALA": 319,
+      "PMVLSA": 262,
+      "PPMLSA": 183,
+      "SC4C": 195
+    },
+    "val": {
+      "A4C": 148,
+      "A5C": 29,
+      "PASA": 16,
+      "PLHLA": 185,
+      "PMASA": 50,
+      "PMPALA": 46,
+      "PMVLSA": 32,
+      "PPMLSA": 41,
+      "SC4C": 20
+    },
+    "test": {
+      "A4C": 231,
+      "A5C": 40,
+      "PASA": 41,
+      "PLHLA": 275,
+      "PMASA": 72,
+      "PMPALA": 88,
+      "PMVLSA": 50,
+      "PPMLSA": 56,
+      "SC4C": 35
+    }
+  },
+  "excluded_videos_by_raw_label": {
+    "PASA": 269
+  },
+  "excluded_videos_by_raw_label_frames": {
+    "PASA": 37248
+  },
+  "eligible_videos": 4869,
+  "k_frames": 3,
+  "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N<3 取全部帧",
+  "elapsed_sec": 620.1,
+  "stream_elapsed_sec": 618.7,
+  "notes": [
+    "EV9V 官方以视频为标注单位（三层医师质控），并随数据集发布逐帧 JPEG（Images/{video}/{frame}.jpg）；帧继承其所属视频的专家视频级切面标签，属数据集自身定义方式。",
+    "EV9V 的 PSAX 划分较细（PMVLSA→PSAX_MV、PPMLSA→PSAX_PM、PMASA→PSAX_APICAL），T1 的三个 PSAX 层面类别即采用 EV9V 细分标签；PASA 仅标为未注层面的 Parasternal Short Axis View，无法确定属于哪一具体层面，故排除 EV9V 的 PASA 切面，不进入任何 T1 PSAX 类别。",
+    "Images.tar 内成员数、每视频帧数与索引一致；total frames 与 README 声明 910,579 一致时校验通过。"
+  ],
+  "checks": {
+    "tar_total_frames_equals_index": true,
+    "all_expected_extracted": true,
+    "no_video_missing_record": true
+  }
+}

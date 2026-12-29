@@ -1,0 +1,53 @@
+{
+  "task_id": "LV_FUNCTION_ESTIMATION",
+  "stage": "Stage 1",
+  "sources": [
+    "EchoNet-Dynamic"
+  ],
+  "label_provenance": "EchoNet-Dynamic FileList.csv 临床工作流测量（技师测量 + 三级审核），非逐帧视觉真值",
+  "counts": {
+    "samples": 10030,
+    "by_split": {
+      "val": 1288,
+      "train": 7465,
+      "test": 1277
+    }
+  },
+  "checks": {
+    "filelist_rows": 10030,
+    "zip_avi_members": 10030,
+    "duplicate_filename": 0,
+    "filelist_without_video": 0,
+    "invalid_split_rows": 0,
+    "invalid_numeric_rows": 0,
+    "ef_formula_max_abs_err": 6.559737819600286e-08
+  },
+  "ranges": {
+    "EF_percent": {
+      "min": 6.907258122,
+      "p05": 27.87701405,
+      "median": 59.20887656,
+      "p95": 69.07367433,
+      "max": 96.96723658
+    },
+    "EDV_ml": {
+      "min": 12.61867129,
+      "p05": 40.34194886,
+      "median": 82.08116352,
+      "p95": 173.1309869,
+      "max": 695.0360254
+    },
+    "ESV_ml": {
+      "min": 4.350710186,
+      "p05": 14.21661484,
+      "median": 33.58869199,
+      "p95": 108.166495,
+      "max": 612.4898146
+    }
+  },
+  "limits": [
+    "原始 CSV 无患者 ID：官方 split 以视频为单位提供，无法本地独立复核患者级隔离。",
+    "EDV/ESV 的 mL 单位来自规范 §5.2 schema 命名；原始 CSV 未标注单位（已复核 EF=(EDV-ESV)/EDV*100，误差<1e-7）。",
+    "未纳入 CAMUS EF 作为补充（其定义/来源/是否由专家轮廓计算未核验）；未纳入私有 EF 目测弱标签。"
+  ]
+}

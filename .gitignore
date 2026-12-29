@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Training outputs / checkpoints
+checkpoints/
+logs/
+experiments/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.log
+*.jsonl
+trainer_state.json
+
+# Datasets / media / large files
+datasets/
+data/
+derived_media/
+*.mp4
+*.avi
+*.mov
+*.nii
+*.nii.gz
+*.zip
+*.tar
+*.tar.gz
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Environment
+.env

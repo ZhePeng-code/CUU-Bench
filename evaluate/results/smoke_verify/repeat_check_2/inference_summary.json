@@ -1,0 +1,46 @@
+{
+  "experiment_dir": "/data/pz/CUU-Bench-Tasks/evaluate/results/smoke_verify/repeat_check_2",
+  "model_path": "/data/lvlm-checkpoints(shared)/qwen3-5-2B",
+  "lora_path": null,
+  "n_samples": 2,
+  "parse_stats": {
+    "n_total": 2,
+    "n_parsed_ok": 2,
+    "n_parse_failed": 0,
+    "n_valid_predictions": 2,
+    "n_correct": 0,
+    "n_wrong_classification": 2,
+    "parse_status_counts": {
+      "ok": 2
+    },
+    "parse_failure_note": "解析失败样本不丢弃，以哨兵标签计入预测参与 metrics 计算，指标分母为完整测试集样本数"
+  },
+  "badcase_counts": {
+    "wrong_classification": 2,
+    "invalid_answer": 0,
+    "parse_failure": 0,
+    "multiple_answers": 0,
+    "empty_output": 0
+  },
+  "inference": {
+    "n_samples": 2,
+    "batch_size": 64,
+    "sampling_params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 64,
+      "seed": 0
+    },
+    "enable_thinking": false,
+    "total_inference_time_sec": 18.930686900857836,
+    "avg_inference_time_sec_per_sample": 9.465343450428918,
+    "batch_timings": [
+      {
+        "batch_index": 0,
+        "start": 0,
+        "size": 2,
+        "elapsed_sec": 18.92992564709857
+      }
+    ]
+  }
+}

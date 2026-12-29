@@ -1,0 +1,8 @@
+﻿source_dataset,raw_label,normalized_class,class_zh,note
+CAMUS,mask value 1,LV_cavity,左心室腔,CAMUS README §5；mask 区域 bbox
+CAMUS,mask value 2,Myocardium,心肌,CAMUS README §5；mask 区域 bbox
+CAMUS,mask value 3,LA,左心房,CAMUS README §5；mask 区域 bbox
+EchoNet-Dynamic,VolumeTracings endpoints (endocardial tracing),LV_cavity,左心室腔,官方数据页：心内膜边界描记；bbox 为全部端点包围盒
+EchoNet-LVH,MeasurementsList caliper endpoints,—,—,不纳入本任务：仅测量卡尺线端点，非结构轮廓/bbox 真值（留给 T6）
+SegRWMA,"wallMotion/*_label.nii.gz binary {0,1}",—,—,不纳入本任务：二值掩码语义未核验，无法确认结构/节段归属
+U2-Bench heart,18_1.tsv gt_bbox,—,—,不纳入本任务：来源与许可未确认（candidate）

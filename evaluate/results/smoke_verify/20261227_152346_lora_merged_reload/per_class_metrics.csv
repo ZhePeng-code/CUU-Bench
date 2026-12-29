@@ -1,0 +1,11 @@
+class_code,precision,recall,f1,support,predicted_count
+PLAX,0.0,0.0,0.0,0,0
+PMPALA,0.0,0.0,0.0,0,0
+PSAX_MV,0.0,0.0,0.0,0,0
+PSAX_PM,0.0,0.0,0.0,0,0
+PSAX_APICAL,0.0,0.0,0.0,0,1
+A4C,0.0,0.0,0.0,1,0
+A5C,0.0,0.0,0.0,0,3
+SC4C,0.0,0.0,0.0,0,0
+A2C,0.0,0.0,0.0,3,0
+A3C,0.0,0.0,0.0,0,0

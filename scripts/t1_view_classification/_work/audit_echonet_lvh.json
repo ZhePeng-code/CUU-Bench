@@ -1,0 +1,50 @@
+{
+  "source_dataset": "EchoNet-LVH",
+  "source_id": "K03_ECHONET_LVH",
+  "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K03_EchoNet-LVH/EchoNet-LVH.zip",
+  "measurements_rows": 46699,
+  "measurements_calc_counts": {
+    "LVIDd": 11807,
+    "IVSd": 11756,
+    "LVPWd": 11746,
+    "LVIDs": 11312,
+    "LVPWs": 46,
+    "IVSs": 32
+  },
+  "raw_label_field": "无逐样本切面列；数据集定义为 parasternal long-axis (PLAX) echocardiography videos（官方数据页 + 项目数据卡）",
+  "raw_label_counts": {
+    "PLAX_CINE (dataset_defined)": 12000
+  },
+  "official_split_rows": {
+    "train": 10490,
+    "val": 1167,
+    "test": 343
+  },
+  "official_split_videos": {
+    "train": 10490,
+    "val": 1167,
+    "test": 343
+  },
+  "official_split_granularity": "video (HashedFileName); 本地无患者键",
+  "extracted_samples": 36000,
+  "videos_extracted": 12000,
+  "failures": [],
+  "resolution_distribution": {
+    "1024x768": 8418,
+    "800x600": 3531,
+    "512x384": 26,
+    "1040x768": 10,
+    "400x300": 7,
+    "1016x708": 1,
+    "640x480": 6,
+    "1024x576": 1
+  },
+  "k_frames": 3,
+  "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N=AVI stream.frames; PyAV seek 到目标帧 PTS 并解码",
+  "elapsed_sec": 1167.0,
+  "notes": [
+    "EchoNet-LVH 官方数据页：12,000 parasternal-long-axis echocardiography videos，Stanford Medicine；本地 MeasurementsList.csv 提供逐视频一致的官方 split（train/val/test）。",
+    "T1 仅读取 MeasurementsList.csv 的 HashedFileName 与 split 列用于划分与索引；未读取/转移 CalcValue、Frames、FPS 等字段，不涉及 T6 报告中的疑似 PHI 字段。",
+    "AVI 容器时间基（PTS/时长）与 CSV FPS 存在不一致，本任务不提供 timestamp_sec，仅保留 0-based frame_index 与 n_frames（AVI 流实际帧数）。"
+  ]
+}

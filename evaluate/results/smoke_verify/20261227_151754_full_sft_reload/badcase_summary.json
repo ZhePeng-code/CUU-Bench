@@ -1,0 +1,52 @@
+{
+  "n_badcases": 4,
+  "by_true_class": {
+    "PLAX": 0,
+    "PMPALA": 0,
+    "PSAX_MV": 0,
+    "PSAX_PM": 0,
+    "PSAX_APICAL": 0,
+    "A4C": 1,
+    "A5C": 0,
+    "SC4C": 0,
+    "A2C": 3,
+    "A3C": 0
+  },
+  "by_predicted_class": {
+    "PLAX": 0,
+    "PMPALA": 0,
+    "PSAX_MV": 0,
+    "PSAX_PM": 0,
+    "PSAX_APICAL": 1,
+    "A4C": 0,
+    "A5C": 3,
+    "SC4C": 0,
+    "A2C": 0,
+    "A3C": 0,
+    "__UNPARSEABLE__": 0
+  },
+  "by_source_dataset": {
+    "CAMUS": 4
+  },
+  "by_error_type": {
+    "wrong_classification": 4,
+    "invalid_answer": 0,
+    "parse_failure": 0,
+    "multiple_answers": 0,
+    "empty_output": 0
+  },
+  "top_confusion_pairs": [
+    {
+      "pair": "A2C->A5C",
+      "ground_truth": "A2C",
+      "predicted": "A5C",
+      "count": 3
+    },
+    {
+      "pair": "A4C->PSAX_APICAL",
+      "ground_truth": "A4C",
+      "predicted": "PSAX_APICAL",
+      "count": 1
+    }
+  ]
+}

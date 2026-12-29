@@ -1,0 +1,44 @@
+# T1 Baseline 评估配置（原始 Qwen3.5-2B，无任何 SFT / LoRA 权重）
+# 相对路径均相对于项目根目录（CUU-Bench-Tasks）解析。
+
+experiment:
+  group: baseline              # 结果分组目录：evaluate/results/<group>/
+  name: qwen3_5_2b_zeroshot    # 实验名称（写入 experiment_id）
+  experiment_id: null          # null 时自动生成 <YYYYmmdd_HHMMSS>_<name>，保证不覆盖历史结果
+  seed: 0
+  results_root: evaluate/results
+
+paths:
+  data_roots_config: configs/data_roots.yaml
+  profile: linux
+  media_root_key: T1_MEDIA_ROOT
+  task_dir: tasks/T1_VIEW_CLASSIFICATION
+  test_file: tasks/T1_VIEW_CLASSIFICATION/data/test.jsonl
+  label_schema: tasks/T1_VIEW_CLASSIFICATION/metadata/label_schema.json
+  dataset_info: tasks/T1_VIEW_CLASSIFICATION/metadata/dataset_info.json
+  model_path: "/data/lvlm-checkpoints(shared)/qwen3-5-2B"
+  lora_path: null              # 可选：vLLM LoRA adapter 目录；原始 Baseline 必须为 null
+
+inference:
+  backend: vllm
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.75
+  max_model_len: 8192
+  max_tokens: 64
+  temperature: 0.0
+  top_p: 1.0
+  seed: 0
+  batch_size: 64
+  enable_thinking: false
+  allowed_local_media_path: "/"
+  prompt:
+    # 与 T1 任务定义一致：固定 question + 按样本自身 option_order 列出完整候选选项
+    append_options: true
+    option_line_template: "{letter}. {text}"
+    instruction_suffix: ""
+
+evaluation:
+  # 类别标签集合来源：label_schema.class_codes_ordered（固定 10 类，所有实验口径一致）
+  label_source: label_schema
+  save_badcase_summary: true

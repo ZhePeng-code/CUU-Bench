@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "field_checks": {
+    "accuracy": {
+      "saved": 0.0964447806354009,
+      "recomputed": 0.0964447806354009,
+      "match": true
+    },
+    "macro_f1": {
+      "saved": 0.05794780685646524,
+      "recomputed": 0.05794780685646524,
+      "match": true
+    },
+    "weighted_f1": {
+      "saved": 0.13685190800598707,
+      "recomputed": 0.13685190800598707,
+      "match": true
+    },
+    "macro_recall": {
+      "saved": 0.10300340615055795,
+      "recomputed": 0.10300340615055795,
+      "match": true
+    },
+    "macro_precision": {
+      "saved": 0.10060302571082877,
+      "recomputed": 0.10060302571082877,
+      "match": true
+    },
+    "n_correct": {
+      "saved": 765,
+      "recomputed": 765,
+      "match": true
+    },
+    "n_samples": {
+      "saved": 7932,
+      "recomputed": 7932,
+      "match": true
+    }
+  },
+  "per_class_match": true,
+  "confusion_matrix_match": true,
+  "classification_report_per_class_match": true
+}

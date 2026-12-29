@@ -1,0 +1,4 @@
+﻿source_column,target_field,unit,rule,note
+EF,EF_percent,%,原值转 float 保留；不改写,官方数据集页明确 EF 为 percentage
+EDV,EDV_ml,mL,原值转 float 保留；不改写,单位名依规范 §5.2 schema；原始 CSV 无单位列，待数据提供方确认
+ESV,ESV_ml,mL,原值转 float 保留；不改写,单位名依规范 §5.2 schema；原始 CSV 无单位列，待数据提供方确认

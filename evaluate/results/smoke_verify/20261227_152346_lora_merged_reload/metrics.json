@@ -1,0 +1,235 @@
+{
+  "n_samples": 4,
+  "n_correct": 0,
+  "labels": [
+    "PLAX",
+    "PMPALA",
+    "PSAX_MV",
+    "PSAX_PM",
+    "PSAX_APICAL",
+    "A4C",
+    "A5C",
+    "SC4C",
+    "A2C",
+    "A3C"
+  ],
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "weighted_f1": 0.0,
+  "macro_recall": 0.0,
+  "macro_precision": 0.0,
+  "weighted_recall": 0.0,
+  "per_class": {
+    "PLAX": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    },
+    "PMPALA": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    },
+    "PSAX_MV": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    },
+    "PSAX_PM": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    },
+    "PSAX_APICAL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 1
+    },
+    "A4C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1,
+      "predicted_count": 0
+    },
+    "A5C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 3
+    },
+    "SC4C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    },
+    "A2C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 3,
+      "predicted_count": 0
+    },
+    "A3C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "parse_stats": {
+    "n_total": 4,
+    "n_parsed_ok": 4,
+    "n_parse_failed": 0,
+    "n_valid_predictions": 4,
+    "n_correct": 0,
+    "n_wrong_classification": 4,
+    "parse_status_counts": {
+      "ok": 4
+    },
+    "parse_failure_note": "解析失败样本不丢弃，以哨兵标签计入预测参与 metrics 计算，指标分母为完整测试集样本数"
+  },
+  "metric_definition": {
+    "labels": "固定 10 类 label_schema.class_codes_ordered，所有实验口径一致",
+    "macro_f1": "sklearn f1_score(average='macro', labels=固定10类, zero_division=0)",
+    "weighted_f1": "sklearn f1_score(average='weighted', labels=固定10类, zero_division=0)",
+    "accuracy": "sklearn accuracy_score，解析失败记为错误",
+    "macro_recall": "sklearn recall_score(average='macro', labels=固定10类, zero_division=0)"
+  }
+}

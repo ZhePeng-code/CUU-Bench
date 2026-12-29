@@ -1,0 +1,66 @@
+{
+  "CAMUS": {
+    "n_samples": 4,
+    "n_correct": 0,
+    "accuracy": 0.0,
+    "labels_present": [
+      "A4C",
+      "A2C"
+    ],
+    "classes_absent": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A5C",
+      "SC4C",
+      "A3C"
+    ],
+    "class_support": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 1,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 3,
+      "A3C": 0
+    },
+    "present_classes_macro_f1": 0.0,
+    "present_classes_macro_recall": 0.0,
+    "present_classes_weighted_f1": 0.0,
+    "full_labels_macro_f1": 0.0,
+    "full_labels_macro_recall": 0.0,
+    "full_labels_weighted_f1": 0.0,
+    "present_classes_per_class": {
+      "A4C": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1,
+        "predicted_count": 0
+      },
+      "A2C": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3,
+        "predicted_count": 0
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  }
+}

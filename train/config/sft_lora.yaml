@@ -1,0 +1,65 @@
+# T1 LoRA SFT 配置（参数高效微调，LLaMAFactory 0.9.6.dev0）
+# lora_target 使用 all：由 LLaMAFactory 的 find_all_linear_modules 根据实际模型结构自动发现线性层，
+# 已核查 Qwen3.5-2B 模块结构（language_model.layers.*.{self_attn q/k/v/o_proj, linear_attn in_proj_qkv/z/a/b/out_proj,
+# mlp gate/up/down_proj}；visual.blocks.* 为视觉塔）。freeze_vision_tower=true 时自动排除视觉塔与 projector。
+
+### model
+model_name_or_path: "/data/lvlm-checkpoints(shared)/qwen3-5-2B"
+trust_remote_code: true
+image_max_pixels: 262144
+video_max_pixels: 16384
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+freeze_vision_tower: false
+freeze_multi_modal_projector: false
+freeze_language_model: true
+
+### dataset
+dataset_dir: train/experiments/data
+media_dir: derived_media/T1_VIEW_CLASSIFICATION
+dataset: t1_view_train
+eval_dataset: t1_view_val
+template: qwen3_5_nothink
+cutoff_len: 2048
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+packing: false
+
+### output
+output_dir: train/experiments/lora_sft_vision/qwen3_5_2b_lora_sft_vision
+overwrite_output_dir: false
+logging_steps: 10
+save_steps: 2000
+save_strategy: steps
+save_total_limit: 10
+plot_loss: true
+report_to: none
+seed: 42
+
+### train
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+fp16: false
+gradient_checkpointing: true
+ddp_timeout: 180000
+resume_from_checkpoint: null   # 首次训练无 checkpoint，必须为 null；有 checkpoint 后可用 true 或指定路径续训
+
+### eval / best checkpoint
+eval_strategy: steps
+eval_steps: 500
+per_device_eval_batch_size: 8
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false

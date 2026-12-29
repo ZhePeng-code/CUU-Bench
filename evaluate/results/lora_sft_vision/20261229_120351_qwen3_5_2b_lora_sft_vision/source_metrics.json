@@ -1,0 +1,426 @@
+{
+  "CAMUS": {
+    "n_samples": 300,
+    "n_correct": 297,
+    "accuracy": 0.99,
+    "labels_present": [
+      "A4C",
+      "A2C"
+    ],
+    "classes_absent": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A5C",
+      "SC4C",
+      "A3C"
+    ],
+    "class_support": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 150,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 150,
+      "A3C": 0
+    },
+    "present_classes_macro_f1": 0.9899998888876543,
+    "present_classes_macro_recall": 0.99,
+    "present_classes_weighted_f1": 0.9899998888876543,
+    "full_labels_macro_f1": 0.19799997777753087,
+    "full_labels_macro_recall": 0.198,
+    "full_labels_weighted_f1": 0.9899998888876543,
+    "present_classes_per_class": {
+      "A4C": {
+        "precision": 0.9867549668874173,
+        "recall": 0.9933333333333333,
+        "f1": 0.9900332225913622,
+        "support": 150,
+        "predicted_count": 151
+      },
+      "A2C": {
+        "precision": 0.9932885906040269,
+        "recall": 0.9866666666666667,
+        "f1": 0.9899665551839465,
+        "support": 150,
+        "predicted_count": 149
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        149,
+        1
+      ],
+      [
+        2,
+        148
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  },
+  "EV9V": {
+    "n_samples": 2541,
+    "n_correct": 2305,
+    "accuracy": 0.9071231798504525,
+    "labels_present": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A4C",
+      "A5C",
+      "SC4C"
+    ],
+    "classes_absent": [
+      "A2C",
+      "A3C"
+    ],
+    "class_support": {
+      "PLAX": 825,
+      "PMPALA": 264,
+      "PSAX_MV": 150,
+      "PSAX_PM": 168,
+      "PSAX_APICAL": 216,
+      "A4C": 693,
+      "A5C": 120,
+      "SC4C": 105,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "present_classes_macro_f1": 0.8561695015085241,
+    "present_classes_macro_recall": 0.8552525252525252,
+    "present_classes_weighted_f1": 0.9069371076740567,
+    "full_labels_macro_f1": 0.6849356012068193,
+    "full_labels_macro_recall": 0.6842020202020201,
+    "full_labels_weighted_f1": 0.9069371076740567,
+    "present_classes_per_class": {
+      "PLAX": {
+        "precision": 0.9939320388349514,
+        "recall": 0.9927272727272727,
+        "f1": 0.9933292904790783,
+        "support": 825,
+        "predicted_count": 824
+      },
+      "PMPALA": {
+        "precision": 0.8237547892720306,
+        "recall": 0.8143939393939394,
+        "f1": 0.819047619047619,
+        "support": 264,
+        "predicted_count": 261
+      },
+      "PSAX_MV": {
+        "precision": 0.82,
+        "recall": 0.82,
+        "f1": 0.82,
+        "support": 150,
+        "predicted_count": 150
+      },
+      "PSAX_PM": {
+        "precision": 0.8402366863905325,
+        "recall": 0.8452380952380952,
+        "f1": 0.8427299703264095,
+        "support": 168,
+        "predicted_count": 169
+      },
+      "PSAX_APICAL": {
+        "precision": 0.7916666666666666,
+        "recall": 0.7916666666666666,
+        "f1": 0.7916666666666666,
+        "support": 216,
+        "predicted_count": 216
+      },
+      "A4C": {
+        "precision": 0.9341917024320457,
+        "recall": 0.9422799422799423,
+        "f1": 0.9382183908045977,
+        "support": 693,
+        "predicted_count": 699
+      },
+      "A5C": {
+        "precision": 0.7008547008547008,
+        "recall": 0.6833333333333333,
+        "f1": 0.6919831223628692,
+        "support": 120,
+        "predicted_count": 117
+      },
+      "SC4C": {
+        "precision": 0.9523809523809523,
+        "recall": 0.9523809523809523,
+        "f1": 0.9523809523809523,
+        "support": 105,
+        "predicted_count": 105
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        819,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        215,
+        3,
+        2,
+        41,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        123,
+        23,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        22,
+        142,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        1,
+        41,
+        2,
+        0,
+        171,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        1,
+        0,
+        653,
+        33,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        37,
+        82,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        100
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  },
+  "EchoNet-Dynamic": {
+    "n_samples": 3831,
+    "n_correct": 3831,
+    "accuracy": 1.0,
+    "labels_present": [
+      "A4C"
+    ],
+    "classes_absent": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A5C",
+      "SC4C",
+      "A2C",
+      "A3C"
+    ],
+    "class_support": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 3831,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "present_classes_macro_f1": 1.0,
+    "present_classes_macro_recall": 1.0,
+    "present_classes_weighted_f1": 1.0,
+    "full_labels_macro_f1": 0.1,
+    "full_labels_macro_recall": 0.1,
+    "full_labels_weighted_f1": 1.0,
+    "present_classes_per_class": {
+      "A4C": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3831,
+        "predicted_count": 3831
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        3831
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  },
+  "EchoNet-LVH": {
+    "n_samples": 1029,
+    "n_correct": 1029,
+    "accuracy": 1.0,
+    "labels_present": [
+      "PLAX"
+    ],
+    "classes_absent": [
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A4C",
+      "A5C",
+      "SC4C",
+      "A2C",
+      "A3C"
+    ],
+    "class_support": {
+      "PLAX": 1029,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 0,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 0,
+      "A3C": 0
+    },
+    "present_classes_macro_f1": 1.0,
+    "present_classes_macro_recall": 1.0,
+    "present_classes_weighted_f1": 1.0,
+    "full_labels_macro_f1": 0.1,
+    "full_labels_macro_recall": 0.1,
+    "full_labels_weighted_f1": 1.0,
+    "present_classes_per_class": {
+      "PLAX": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1029,
+        "predicted_count": 1029
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        1029
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  },
+  "SegRWMA": {
+    "n_samples": 231,
+    "n_correct": 219,
+    "accuracy": 0.948051948051948,
+    "labels_present": [
+      "A4C",
+      "A2C",
+      "A3C"
+    ],
+    "classes_absent": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A5C",
+      "SC4C"
+    ],
+    "class_support": {
+      "PLAX": 0,
+      "PMPALA": 0,
+      "PSAX_MV": 0,
+      "PSAX_PM": 0,
+      "PSAX_APICAL": 0,
+      "A4C": 84,
+      "A5C": 0,
+      "SC4C": 0,
+      "A2C": 69,
+      "A3C": 78
+    },
+    "present_classes_macro_f1": 0.9471512995929133,
+    "present_classes_macro_recall": 0.948877209746775,
+    "present_classes_weighted_f1": 0.9484999548693817,
+    "full_labels_macro_f1": 0.28414538987787397,
+    "full_labels_macro_recall": 0.2846631629240325,
+    "full_labels_weighted_f1": 0.9484999548693817,
+    "present_classes_per_class": {
+      "A4C": {
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1": 0.9629629629629629,
+        "support": 84,
+        "predicted_count": 78
+      },
+      "A2C": {
+        "precision": 0.8918918918918919,
+        "recall": 0.9565217391304348,
+        "f1": 0.9230769230769231,
+        "support": 69,
+        "predicted_count": 74
+      },
+      "A3C": {
+        "precision": 0.9493670886075949,
+        "recall": 0.9615384615384616,
+        "f1": 0.9554140127388535,
+        "support": 78,
+        "predicted_count": 79
+      }
+    },
+    "present_classes_confusion_matrix": [
+      [
+        78,
+        5,
+        1
+      ],
+      [
+        0,
+        66,
+        3
+      ],
+      [
+        0,
+        3,
+        75
+      ]
+    ],
+    "metric_scope_note": "present_classes_macro_f1 仅在来源内实际出现的类别上平均，不可与完整测试集 10 类 Macro-F1 直接比较；full_labels_macro_f1 为固定 10 类标签口径（缺失类 support=0）。"
+  }
+}

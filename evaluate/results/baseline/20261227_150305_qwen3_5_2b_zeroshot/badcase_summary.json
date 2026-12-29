@@ -1,0 +1,578 @@
+{
+  "n_badcases": 7167,
+  "by_true_class": {
+    "PLAX": 1685,
+    "PMPALA": 247,
+    "PSAX_MV": 132,
+    "PSAX_PM": 150,
+    "PSAX_APICAL": 188,
+    "A4C": 4297,
+    "A5C": 104,
+    "SC4C": 92,
+    "A2C": 200,
+    "A3C": 72
+  },
+  "by_predicted_class": {
+    "PLAX": 585,
+    "PMPALA": 683,
+    "PSAX_MV": 762,
+    "PSAX_PM": 833,
+    "PSAX_APICAL": 780,
+    "A4C": 297,
+    "A5C": 773,
+    "SC4C": 724,
+    "A2C": 738,
+    "A3C": 791,
+    "__UNPARSEABLE__": 201
+  },
+  "by_source_dataset": {
+    "CAMUS": 263,
+    "EV9V": 2281,
+    "EchoNet-Dynamic": 3467,
+    "EchoNet-LVH": 941,
+    "SegRWMA": 215
+  },
+  "by_error_type": {
+    "wrong_classification": 6966,
+    "invalid_answer": 15,
+    "parse_failure": 185,
+    "multiple_answers": 1,
+    "empty_output": 0
+  },
+  "top_confusion_pairs": [
+    {
+      "pair": "A4C->PSAX_PM",
+      "ground_truth": "A4C",
+      "predicted": "PSAX_PM",
+      "count": 519
+    },
+    {
+      "pair": "A4C->A3C",
+      "ground_truth": "A4C",
+      "predicted": "A3C",
+      "count": 504
+    },
+    {
+      "pair": "A4C->PSAX_APICAL",
+      "ground_truth": "A4C",
+      "predicted": "PSAX_APICAL",
+      "count": 487
+    },
+    {
+      "pair": "A4C->PMPALA",
+      "ground_truth": "A4C",
+      "predicted": "PMPALA",
+      "count": 473
+    },
+    {
+      "pair": "A4C->A2C",
+      "ground_truth": "A4C",
+      "predicted": "A2C",
+      "count": 472
+    },
+    {
+      "pair": "A4C->A5C",
+      "ground_truth": "A4C",
+      "predicted": "A5C",
+      "count": 461
+    },
+    {
+      "pair": "A4C->PLAX",
+      "ground_truth": "A4C",
+      "predicted": "PLAX",
+      "count": 460
+    },
+    {
+      "pair": "A4C->PSAX_MV",
+      "ground_truth": "A4C",
+      "predicted": "PSAX_MV",
+      "count": 458
+    },
+    {
+      "pair": "A4C->SC4C",
+      "ground_truth": "A4C",
+      "predicted": "SC4C",
+      "count": 449
+    },
+    {
+      "pair": "PLAX->A5C",
+      "ground_truth": "PLAX",
+      "predicted": "A5C",
+      "count": 200
+    },
+    {
+      "pair": "PLAX->PSAX_MV",
+      "ground_truth": "PLAX",
+      "predicted": "PSAX_MV",
+      "count": 195
+    },
+    {
+      "pair": "PLAX->PSAX_PM",
+      "ground_truth": "PLAX",
+      "predicted": "PSAX_PM",
+      "count": 192
+    },
+    {
+      "pair": "PLAX->PSAX_APICAL",
+      "ground_truth": "PLAX",
+      "predicted": "PSAX_APICAL",
+      "count": 176
+    },
+    {
+      "pair": "PLAX->A4C",
+      "ground_truth": "PLAX",
+      "predicted": "A4C",
+      "count": 166
+    },
+    {
+      "pair": "PLAX->A3C",
+      "ground_truth": "PLAX",
+      "predicted": "A3C",
+      "count": 163
+    },
+    {
+      "pair": "PLAX->A2C",
+      "ground_truth": "PLAX",
+      "predicted": "A2C",
+      "count": 158
+    },
+    {
+      "pair": "PLAX->SC4C",
+      "ground_truth": "PLAX",
+      "predicted": "SC4C",
+      "count": 156
+    },
+    {
+      "pair": "PLAX->PMPALA",
+      "ground_truth": "PLAX",
+      "predicted": "PMPALA",
+      "count": 126
+    },
+    {
+      "pair": "PMPALA->SC4C",
+      "ground_truth": "PMPALA",
+      "predicted": "SC4C",
+      "count": 35
+    },
+    {
+      "pair": "PMPALA->PSAX_MV",
+      "ground_truth": "PMPALA",
+      "predicted": "PSAX_MV",
+      "count": 32
+    },
+    {
+      "pair": "PMPALA->A3C",
+      "ground_truth": "PMPALA",
+      "predicted": "A3C",
+      "count": 30
+    },
+    {
+      "pair": "PMPALA->PSAX_APICAL",
+      "ground_truth": "PMPALA",
+      "predicted": "PSAX_APICAL",
+      "count": 30
+    },
+    {
+      "pair": "PSAX_APICAL->A3C",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "A3C",
+      "count": 30
+    },
+    {
+      "pair": "A2C->PMPALA",
+      "ground_truth": "A2C",
+      "predicted": "PMPALA",
+      "count": 27
+    },
+    {
+      "pair": "PMPALA->PSAX_PM",
+      "ground_truth": "PMPALA",
+      "predicted": "PSAX_PM",
+      "count": 27
+    },
+    {
+      "pair": "PSAX_APICAL->A4C",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "A4C",
+      "count": 26
+    },
+    {
+      "pair": "PMPALA->A2C",
+      "ground_truth": "PMPALA",
+      "predicted": "A2C",
+      "count": 26
+    },
+    {
+      "pair": "PMPALA->PLAX",
+      "ground_truth": "PMPALA",
+      "predicted": "PLAX",
+      "count": 24
+    },
+    {
+      "pair": "PMPALA->A4C",
+      "ground_truth": "PMPALA",
+      "predicted": "A4C",
+      "count": 24
+    },
+    {
+      "pair": "A2C->PSAX_PM",
+      "ground_truth": "A2C",
+      "predicted": "PSAX_PM",
+      "count": 23
+    },
+    {
+      "pair": "A2C->A4C",
+      "ground_truth": "A2C",
+      "predicted": "A4C",
+      "count": 23
+    },
+    {
+      "pair": "PSAX_APICAL->PLAX",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "PLAX",
+      "count": 23
+    },
+    {
+      "pair": "A2C->PSAX_MV",
+      "ground_truth": "A2C",
+      "predicted": "PSAX_MV",
+      "count": 22
+    },
+    {
+      "pair": "PSAX_APICAL->PSAX_PM",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "PSAX_PM",
+      "count": 22
+    },
+    {
+      "pair": "PSAX_APICAL->A2C",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "A2C",
+      "count": 22
+    },
+    {
+      "pair": "PSAX_MV->A5C",
+      "ground_truth": "PSAX_MV",
+      "predicted": "A5C",
+      "count": 22
+    },
+    {
+      "pair": "A2C->PSAX_APICAL",
+      "ground_truth": "A2C",
+      "predicted": "PSAX_APICAL",
+      "count": 21
+    },
+    {
+      "pair": "PSAX_PM->A5C",
+      "ground_truth": "PSAX_PM",
+      "predicted": "A5C",
+      "count": 21
+    },
+    {
+      "pair": "PSAX_PM->PLAX",
+      "ground_truth": "PSAX_PM",
+      "predicted": "PLAX",
+      "count": 20
+    },
+    {
+      "pair": "A5C->PSAX_APICAL",
+      "ground_truth": "A5C",
+      "predicted": "PSAX_APICAL",
+      "count": 20
+    },
+    {
+      "pair": "PSAX_PM->PSAX_MV",
+      "ground_truth": "PSAX_PM",
+      "predicted": "PSAX_MV",
+      "count": 20
+    },
+    {
+      "pair": "PSAX_APICAL->A5C",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "A5C",
+      "count": 20
+    },
+    {
+      "pair": "PSAX_MV->PSAX_PM",
+      "ground_truth": "PSAX_MV",
+      "predicted": "PSAX_PM",
+      "count": 20
+    },
+    {
+      "pair": "A2C->SC4C",
+      "ground_truth": "A2C",
+      "predicted": "SC4C",
+      "count": 19
+    },
+    {
+      "pair": "A2C->A3C",
+      "ground_truth": "A2C",
+      "predicted": "A3C",
+      "count": 19
+    },
+    {
+      "pair": "PMPALA->A5C",
+      "ground_truth": "PMPALA",
+      "predicted": "A5C",
+      "count": 19
+    },
+    {
+      "pair": "PSAX_APICAL->SC4C",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "SC4C",
+      "count": 19
+    },
+    {
+      "pair": "PSAX_PM->A2C",
+      "ground_truth": "PSAX_PM",
+      "predicted": "A2C",
+      "count": 18
+    },
+    {
+      "pair": "SC4C->A3C",
+      "ground_truth": "SC4C",
+      "predicted": "A3C",
+      "count": 18
+    },
+    {
+      "pair": "PSAX_MV->PSAX_APICAL",
+      "ground_truth": "PSAX_MV",
+      "predicted": "PSAX_APICAL",
+      "count": 18
+    },
+    {
+      "pair": "PSAX_PM->SC4C",
+      "ground_truth": "PSAX_PM",
+      "predicted": "SC4C",
+      "count": 17
+    },
+    {
+      "pair": "A2C->PLAX",
+      "ground_truth": "A2C",
+      "predicted": "PLAX",
+      "count": 16
+    },
+    {
+      "pair": "PSAX_PM->A4C",
+      "ground_truth": "PSAX_PM",
+      "predicted": "A4C",
+      "count": 16
+    },
+    {
+      "pair": "PSAX_MV->PLAX",
+      "ground_truth": "PSAX_MV",
+      "predicted": "PLAX",
+      "count": 16
+    },
+    {
+      "pair": "PSAX_APICAL->PMPALA",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "PMPALA",
+      "count": 16
+    },
+    {
+      "pair": "A2C->A5C",
+      "ground_truth": "A2C",
+      "predicted": "A5C",
+      "count": 15
+    },
+    {
+      "pair": "PSAX_MV->A4C",
+      "ground_truth": "PSAX_MV",
+      "predicted": "A4C",
+      "count": 15
+    },
+    {
+      "pair": "PSAX_PM->PMPALA",
+      "ground_truth": "PSAX_PM",
+      "predicted": "PMPALA",
+      "count": 15
+    },
+    {
+      "pair": "PSAX_PM->PSAX_APICAL",
+      "ground_truth": "PSAX_PM",
+      "predicted": "PSAX_APICAL",
+      "count": 14
+    },
+    {
+      "pair": "A5C->SC4C",
+      "ground_truth": "A5C",
+      "predicted": "SC4C",
+      "count": 14
+    },
+    {
+      "pair": "SC4C->PMPALA",
+      "ground_truth": "SC4C",
+      "predicted": "PMPALA",
+      "count": 14
+    },
+    {
+      "pair": "A5C->A4C",
+      "ground_truth": "A5C",
+      "predicted": "A4C",
+      "count": 13
+    },
+    {
+      "pair": "A5C->A2C",
+      "ground_truth": "A5C",
+      "predicted": "A2C",
+      "count": 13
+    },
+    {
+      "pair": "SC4C->PSAX_PM",
+      "ground_truth": "SC4C",
+      "predicted": "PSAX_PM",
+      "count": 12
+    },
+    {
+      "pair": "SC4C->A5C",
+      "ground_truth": "SC4C",
+      "predicted": "A5C",
+      "count": 12
+    },
+    {
+      "pair": "A5C->PLAX",
+      "ground_truth": "A5C",
+      "predicted": "PLAX",
+      "count": 12
+    },
+    {
+      "pair": "A5C->PSAX_MV",
+      "ground_truth": "A5C",
+      "predicted": "PSAX_MV",
+      "count": 11
+    },
+    {
+      "pair": "PSAX_MV->SC4C",
+      "ground_truth": "PSAX_MV",
+      "predicted": "SC4C",
+      "count": 11
+    },
+    {
+      "pair": "SC4C->A2C",
+      "ground_truth": "SC4C",
+      "predicted": "A2C",
+      "count": 11
+    },
+    {
+      "pair": "PSAX_MV->A3C",
+      "ground_truth": "PSAX_MV",
+      "predicted": "A3C",
+      "count": 11
+    },
+    {
+      "pair": "A5C->PSAX_PM",
+      "ground_truth": "A5C",
+      "predicted": "PSAX_PM",
+      "count": 11
+    },
+    {
+      "pair": "PSAX_MV->A2C",
+      "ground_truth": "PSAX_MV",
+      "predicted": "A2C",
+      "count": 10
+    },
+    {
+      "pair": "PSAX_APICAL->PSAX_MV",
+      "ground_truth": "PSAX_APICAL",
+      "predicted": "PSAX_MV",
+      "count": 10
+    },
+    {
+      "pair": "PSAX_MV->PMPALA",
+      "ground_truth": "PSAX_MV",
+      "predicted": "PMPALA",
+      "count": 9
+    },
+    {
+      "pair": "PSAX_PM->A3C",
+      "ground_truth": "PSAX_PM",
+      "predicted": "A3C",
+      "count": 9
+    },
+    {
+      "pair": "A3C->PLAX",
+      "ground_truth": "A3C",
+      "predicted": "PLAX",
+      "count": 9
+    },
+    {
+      "pair": "SC4C->PSAX_APICAL",
+      "ground_truth": "SC4C",
+      "predicted": "PSAX_APICAL",
+      "count": 8
+    },
+    {
+      "pair": "A3C->PSAX_MV",
+      "ground_truth": "A3C",
+      "predicted": "PSAX_MV",
+      "count": 8
+    },
+    {
+      "pair": "A3C->A4C",
+      "ground_truth": "A3C",
+      "predicted": "A4C",
+      "count": 8
+    },
+    {
+      "pair": "A3C->A2C",
+      "ground_truth": "A3C",
+      "predicted": "A2C",
+      "count": 8
+    },
+    {
+      "pair": "A5C->A3C",
+      "ground_truth": "A5C",
+      "predicted": "A3C",
+      "count": 7
+    },
+    {
+      "pair": "A3C->PSAX_PM",
+      "ground_truth": "A3C",
+      "predicted": "PSAX_PM",
+      "count": 7
+    },
+    {
+      "pair": "SC4C->A4C",
+      "ground_truth": "SC4C",
+      "predicted": "A4C",
+      "count": 6
+    },
+    {
+      "pair": "SC4C->PSAX_MV",
+      "ground_truth": "SC4C",
+      "predicted": "PSAX_MV",
+      "count": 6
+    },
+    {
+      "pair": "A3C->PSAX_APICAL",
+      "ground_truth": "A3C",
+      "predicted": "PSAX_APICAL",
+      "count": 6
+    },
+    {
+      "pair": "SC4C->PLAX",
+      "ground_truth": "SC4C",
+      "predicted": "PLAX",
+      "count": 5
+    },
+    {
+      "pair": "A3C->SC4C",
+      "ground_truth": "A3C",
+      "predicted": "SC4C",
+      "count": 4
+    },
+    {
+      "pair": "A5C->PMPALA",
+      "ground_truth": "A5C",
+      "predicted": "PMPALA",
+      "count": 3
+    },
+    {
+      "pair": "A3C->A5C",
+      "ground_truth": "A3C",
+      "predicted": "A5C",
+      "count": 3
+    }
+  ]
+}

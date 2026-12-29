@@ -1,0 +1,71 @@
+{
+  "tasks": {
+    "T1_VIEW_CLASSIFICATION": {
+      "rows": 5138,
+      "by_split": {
+        "train": 3683,
+        "val": 567,
+        "test": 888
+      },
+      "by_source": {
+        "EV9V": 5138
+      },
+      "key_set_dist": {
+        "inputquestionsample_idsource_datasetsplittargettask_id": 5138
+      },
+      "errors": [],
+      "extra": "T1 videos=5138 cross_split=0 bad_labels=0"
+    },
+    "T3_ANATOMY_GROUNDING": {
+      "rows": 26023,
+      "by_split": {
+        "train": 19702,
+        "test": 3150,
+        "val": 3171
+      },
+      "by_source": {
+        "CAMUS": 6000,
+        "EchoNet-Dynamic": 20023
+      },
+      "key_set_dist": {
+        "inputquestionsample_idsource_datasetsplittargettask_id": 26023
+      },
+      "errors": [],
+      "extra": "T3 bad_targets=0 bad_bbox=0 groups=10521 cross_split=0"
+    },
+    "T5_LV_FUNCTION_ESTIMATION": {
+      "rows": 10030,
+      "by_split": {
+        "val": 1288,
+        "train": 7465,
+        "test": 1277
+      },
+      "by_source": {
+        "EchoNet-Dynamic": 10030
+      },
+      "key_set_dist": {
+        "inputquestionsample_idsource_datasetsplittargettask_id": 10030
+      },
+      "errors": [],
+      "extra": "T5 bad_values=0 videos=10030 cross_split=0 formula_maxerr=6.56e-08"
+    },
+    "T6_LV_GEOMETRY_MEASUREMENT": {
+      "rows": 23189,
+      "by_split": {
+        "train": 20233,
+        "val": 2273,
+        "test": 683
+      },
+      "by_source": {
+        "EchoNet-LVH": 23189
+      },
+      "key_set_dist": {
+        "inputquestionsample_idsource_datasetsplittargettask_id": 23189
+      },
+      "errors": [],
+      "extra": "T6 bad_targets=0 bad_kp=0 videos=11987 cross_split=0 dupkey=0 measurements=46650"
+    }
+  },
+  "ok": true,
+  "all_errors": []
+}

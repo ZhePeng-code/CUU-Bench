@@ -1,0 +1,35 @@
+# CUU-Bench-Tasks 数据路径配置
+# 建立日期: 2026-12-26
+#
+# 约定:
+# 1) 原始数据物理根目录只在本文档维护；任务样本索引与 QA 内容不得写死本机绝对路径。
+# 2) 任务样本媒体引用统一使用 "<source_id>:<相对数据源根目录的路径>"，由 data_root_key + local_relpath 解析
+#    (source_registry.csv 中给出每个数据源的 data_root_key 与 local_relpath)。
+# 3) 切换 Windows / Linux 主机时，修改 active_profile（或设置环境变量 CUU_BENCH_PROFILE），不改任务文件。
+# 4) linux 段为待配置占位符（尚未在 Linux 环境验证），使用前必须替换为实际挂载路径。
+
+active_profile: linux
+
+profiles:
+  windows:
+    PUBLIC_DATA_ROOT: "D:/超声数据集/CUU-Bench"
+    PUBLIC_AUX_DATA_ROOT: "D:/超声数据集/Public"
+    PRIVATE_DATA_ROOT: "D:/超声数据集/privacy"
+    TASK_PROJECT_ROOT: "D:/超声数据集/CUU-Bench-Tasks"
+    # T1_VIEW_CLASSIFICATION 派生的单图媒体根目录（由原始数据只读转换/抽帧得到；样本 input.image 相对此根解析）
+    T1_MEDIA_ROOT: "D:/超声数据集/CUU-Bench-Tasks/derived_media/T1_VIEW_CLASSIFICATION"
+  linux:
+    # 待配置占位符：不是有效路径，不可直接运行
+    PUBLIC_DATA_ROOT: "/data/pz/CUU-Bench"
+    PUBLIC_AUX_DATA_ROOT: "<CONFIGURE_LINUX>/Public"
+    PRIVATE_DATA_ROOT: "<CONFIGURE_LINUX>/privacy"
+    TASK_PROJECT_ROOT: "/data/pz/CUU-Bench-Tasks"
+    T1_MEDIA_ROOT: "/data/pz/CUU-Bench-Tasks/derived_media/T1_VIEW_CLASSIFICATION"
+
+# 路径解析规则（供下游读取实现）
+path_policy:
+  store_absolute_paths_in_samples: false
+  media_ref_format: "{source_id}:{relative_path_within_source}"
+  root_column: data_root_key
+  relative_path_column: local_relpath
+  note: "source_registry.csv 的 local_relpath 相对于 data_root_key 指向的根目录；样本索引不得保存绝对路径。"

@@ -1,0 +1,3585 @@
+{
+  "task_id": "VIEW_CLASSIFICATION",
+  "task_name": "T1 Standard Echocardiographic View Classification",
+  "specification_source": "心脏超声统一QA_VQA任务定义与标注规范_v0.4.7.md",
+  "task_implementation_spec": "T1_标准切面识别数据集构建实施说明_v1.1.md",
+  "specification_version": "0.4.7",
+  "class_set_version": "T1_10CLASS_TARGET_B",
+  "classes": [
+    "PLAX",
+    "PMPALA",
+    "PSAX_MV",
+    "PSAX_PM",
+    "PSAX_APICAL",
+    "A4C",
+    "A5C",
+    "SC4C",
+    "A2C",
+    "A3C"
+  ],
+  "question_template_version": "T1_Q1_10OPTIONS",
+  "question_text": "请判断输入的心脏超声图像对应的标准切面。请从以下10个选项中选择一个最合适的答案，只输出正确选项的字母（A-J）。",
+  "mapping_version": "T1_VIEW_MAPPING_v1.0.0",
+  "option_randomization": {
+    "seed": 20261227,
+    "strategy": "per-sample deterministic: rng=random.Random(int.from_bytes(sha256(f'{seed}|{sample_id}').digest()[:8],'big')); perm=shuffled(canonical 10 classes); options[A-J]=中文名（代码）; target.answer=letter of target.class_code",
+    "scope": "train / val / test 全部样本独立随机化"
+  },
+  "data_roots": {
+    "T1_MEDIA_ROOT": {
+      "config_key": "T1_MEDIA_ROOT",
+      "config_file": "CUU-Bench-Tasks/configs/data_roots.yaml",
+      "profile": "windows",
+      "path_relative_to_PUBLIC_DATA_ROOT": "CUU-Bench-Tasks/derived_media/T1_VIEW_CLASSIFICATION",
+      "resolver": "profiles[active_profile].T1_MEDIA_ROOT in configs/data_roots.yaml",
+      "note": "样本 input.image 相对该根目录解析；JSONL 内无本机绝对路径"
+    },
+    "RAW_SOURCE_ROOT_CONFIG_KEYS": {
+      "PUBLIC_DATA_ROOT": "CUU-Bench",
+      "paths": {
+        "EV9V": "PUBLIC_DATA_ROOT/Stage1_Foundation/N02_EV9V",
+        "CAMUS": "PUBLIC_DATA_ROOT/Stage1_Foundation/CAMUS_public",
+        "SegRWMA": "PUBLIC_DATA_ROOT/Stage1_Foundation/N03_SegRWMA/extracted",
+        "EchoNet-Dynamic": "PUBLIC_DATA_ROOT/Stage1_Foundation/K02_EchoNet-Dynamic/EchoNet-Dynamic.zip",
+        "EchoNet-LVH": "PUBLIC_DATA_ROOT/Stage1_Foundation/K03_EchoNet-LVH/EchoNet-LVH.zip"
+      }
+    }
+  },
+  "class_definitions": [
+    {
+      "code": "PLAX",
+      "name_zh": "胸骨旁长轴切面",
+      "name_en": "Parasternal Long-Axis View",
+      "definition": "胸骨旁长轴切面（Parasternal Long-Axis View）。"
+    },
+    {
+      "code": "PMPALA",
+      "name_zh": "肺动脉主干长轴切面",
+      "name_en": "Pulmonary Main Pulmonary Artery Long Axis View",
+      "definition": "肺动脉主干长轴切面（Pulmonary Main Pulmonary Artery Long Axis View）；英文全称据 EV9V raw/README.md §Dataset Structure 9 类表原文核实。"
+    },
+    {
+      "code": "PSAX_MV",
+      "name_zh": "胸骨旁短轴二尖瓣水平切面",
+      "name_en": "PSAX at Mitral Valve Level",
+      "definition": "胸骨旁短轴二尖瓣水平切面。"
+    },
+    {
+      "code": "PSAX_PM",
+      "name_zh": "胸骨旁短轴乳头肌水平切面",
+      "name_en": "PSAX at Papillary Muscle Level",
+      "definition": "胸骨旁短轴乳头肌水平切面。"
+    },
+    {
+      "code": "PSAX_APICAL",
+      "name_zh": "胸骨旁短轴心尖水平切面",
+      "name_en": "PSAX at Apical Level",
+      "definition": "胸骨旁短轴心尖水平切面；不是心尖窗切面。"
+    },
+    {
+      "code": "A4C",
+      "name_zh": "心尖四腔心切面",
+      "name_en": "Apical Four-Chamber View",
+      "definition": "心尖四腔心切面。"
+    },
+    {
+      "code": "A5C",
+      "name_zh": "心尖五腔心切面",
+      "name_en": "Apical Five-Chamber View",
+      "definition": "心尖五腔心切面。"
+    },
+    {
+      "code": "SC4C",
+      "name_zh": "剑突下四腔心切面",
+      "name_en": "Subcostal Four-Chamber View",
+      "definition": "剑突下四腔心切面。"
+    },
+    {
+      "code": "A2C",
+      "name_zh": "心尖二腔心切面",
+      "name_en": "Apical Two-Chamber View",
+      "definition": "心尖二腔心切面。"
+    },
+    {
+      "code": "A3C",
+      "name_zh": "心尖三腔心（心尖长轴）切面",
+      "name_en": "Apical Three-Chamber / Apical Long-Axis View",
+      "definition": "心尖三腔心（心尖长轴）切面。"
+    }
+  ],
+  "option_value_format": "中文切面名称（CLASS_CODE）",
+  "question_text_exact_required": true,
+  "sources": {
+    "EV9V": {
+      "dataset_name": "EV9V (Echocardiographic View 9 Varieties)",
+      "local_version": "本地 Images.tar + Videos.tar + raw/*_labeled.txt（README 声明 5,138 视频 / 910,579 帧 / 9 类 / 703 患者）",
+      "data_card_path": "PUBLIC_DATA_ROOT/Stage1_Foundation/N02_EV9V/raw/README.md",
+      "local_data_card_read": true,
+      "official_homepage": "https://huggingface.co/datasets/bgx666/EV9V",
+      "license": "CC BY 4.0",
+      "license_summary": "本地 raw/README.md 标注 license: cc-by-4.0；需按 CC BY 4.0 署名",
+      "label_file": "raw/train_labeled.txt, raw/validation_labeled.txt, raw/test_labeled.txt（每行: {video_name} {VIEW_CODE}）",
+      "label_field": "空白分隔第二列 VIEW_CODE（视频级专家标签，三层医师质控）",
+      "media_to_label_key": "video_name = Images.tar 内 Images/<video_name>/<frame>.jpg 的目录名 = 标签文件第一列 = Videos.tar 内 mp4 基名",
+      "frame_derivation": "数据集官方随库发布逐帧 JPEG（FFmpeg 抽取并 resize 至 320×240）；本任务从 Images.tar 中按 video_name 关联标签，按 uniform_center_k3 选取 0-based 帧索引 floor((j+0.5)*N/3)，原 JPEG 字节直接复制，不重编码",
+      "official_split": "raw/{train_labeled,validation_labeled,test_labeled}.txt → train 3,683 / val 567 / test 888 视频",
+      "official_split_granularity_claimed": "patient（README 称 504/72/127 patients；本地标签无患者键，无法独立复核）",
+      "patient_id_recoverable": false,
+      "patient_id_note": "本地标签/文件名不含可验证患者 ID；文件名前 3 段为检查会话时间戳（exam session proxy）",
+      "view_definition_evidence": "raw/README.md §Dataset Structure 9 类表（英文名原文）",
+      "access_status": "本地可用（tar 只读流式访问）",
+      "source_dataset": "EV9V",
+      "source_id": "N02_EV9V",
+      "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N02_EV9V",
+      "extracted_samples": 14607,
+      "extraction_audit": {
+        "source_dataset": "EV9V",
+        "source_id": "N02_EV9V",
+        "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N02_EV9V",
+        "tar_index_source": "reused_existing_local_scan_cache",
+        "tar_index_videos": 5138,
+        "tar_index_total_frames": 910579,
+        "tar_encountered_total_frames": 910579,
+        "tar_encountered_videos": 5138,
+        "expected_samples": 14607,
+        "extracted_samples": 14607,
+        "written_this_run": 14607,
+        "skipped_existing_this_run": 0,
+        "bad_jpeg_members": 0,
+        "bad_jpeg_examples": [],
+        "raw_label_video_counts": {
+          "A4C": 1237,
+          "A5C": 286,
+          "PASA": 269,
+          "PLHLA": 1580,
+          "PMASA": 439,
+          "PMPALA": 453,
+          "PMVLSA": 344,
+          "PPMLSA": 280,
+          "SC4C": 250
+        },
+        "raw_label_video_counts_by_split": {
+          "train": {
+            "A4C": 858,
+            "A5C": 217,
+            "PASA": 212,
+            "PLHLA": 1120,
+            "PMASA": 317,
+            "PMPALA": 319,
+            "PMVLSA": 262,
+            "PPMLSA": 183,
+            "SC4C": 195
+          },
+          "val": {
+            "A4C": 148,
+            "A5C": 29,
+            "PASA": 16,
+            "PLHLA": 185,
+            "PMASA": 50,
+            "PMPALA": 46,
+            "PMVLSA": 32,
+            "PPMLSA": 41,
+            "SC4C": 20
+          },
+          "test": {
+            "A4C": 231,
+            "A5C": 40,
+            "PASA": 41,
+            "PLHLA": 275,
+            "PMASA": 72,
+            "PMPALA": 88,
+            "PMVLSA": 50,
+            "PPMLSA": 56,
+            "SC4C": 35
+          }
+        },
+        "excluded_videos_by_raw_label": {
+          "PASA": 269
+        },
+        "excluded_videos_by_raw_label_frames": {
+          "PASA": 37248
+        },
+        "eligible_videos": 4869,
+        "k_frames": 3,
+        "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N<3 取全部帧",
+        "elapsed_sec": 620.1,
+        "stream_elapsed_sec": 618.7,
+        "notes": [
+          "EV9V 官方以视频为标注单位（三层医师质控），并随数据集发布逐帧 JPEG（Images/{video}/{frame}.jpg）；帧继承其所属视频的专家视频级切面标签，属数据集自身定义方式。",
+          "EV9V 的 PSAX 划分较细（PMVLSA→PSAX_MV、PPMLSA→PSAX_PM、PMASA→PSAX_APICAL），T1 的三个 PSAX 层面类别即采用 EV9V 细分标签；PASA 仅标为未注层面的 Parasternal Short Axis View，无法确定属于哪一具体层面，故排除 EV9V 的 PASA 切面，不进入任何 T1 PSAX 类别。",
+          "Images.tar 内成员数、每视频帧数与索引一致；total frames 与 README 声明 910,579 一致时校验通过。"
+        ],
+        "checks": {
+          "tar_total_frames_equals_index": true,
+          "all_expected_extracted": true,
+          "no_video_missing_record": true
+        }
+      },
+      "final_samples": 14607,
+      "final_samples_by_split": {
+        "train": 10413,
+        "val": 1653,
+        "test": 2541
+      },
+      "final_samples_by_class": {
+        "PLAX": 4740,
+        "PSAX_APICAL": 1317,
+        "PMPALA": 1359,
+        "A4C": 3711,
+        "A5C": 858,
+        "PSAX_MV": 1032,
+        "PSAX_PM": 840,
+        "SC4C": 750
+      }
+    },
+    "CAMUS": {
+      "dataset_name": "CAMUS (Cardiac Acquisitions for Multi-structure Ultrasound Segmentation)",
+      "local_version": "本地 500 患者 database_nifti（1,000 条 half_sequence 多帧序列 + 2,000 ED/ES 单帧 + gt + cfg）+ database_split（400/50/50）",
+      "data_card_path": "PUBLIC_DATA_ROOT/Stage1_Foundation/CAMUS_public/README.md + database_split/LICENSE_TERMS.md",
+      "local_data_card_read": true,
+      "official_homepage": "https://www.creatis.insa-lyon.fr/Challenge/camus/databases.html",
+      "license": "CC BY-NC-SA 4.0（本地 LICENSE_TERMS.md；仅限研究用途，使用前须接受原平台条款）",
+      "license_summary": "非商业研究用途；须引用 Leclerc et al., IEEE TMI 2019；需接受 CREATIS 平台条款",
+      "label_file": "database_nifti/patientXXXX/patientXXXX_{2CH,4CH}_half_sequence.nii.gz 文件名 view token（2CH/4CH）+ 官方 README §3 视图约定",
+      "label_field": "view: 文件名中的 2CH/4CH（与 ED/ES 静态帧共用同一视图标签；T1 本轮从 half_sequence 序列抽帧）",
+      "media_to_label_key": "patientXXXX 目录 + 文件名 {patient}_{view}_half_sequence.nii.gz（half_sequence=从 ED 到 ES 的多帧收缩期序列；无 _gt 后缀=超声图像；_gt=逐帧专家分割）",
+      "frame_derivation": "NIfTI half_sequence 为 3D (H,W,T) float32 强度 [0,255]（第 3 维为帧，T=10–42）；按 uniform_center_k3 取 0-based 帧索引 floor((j+0.5)*T/3)；逐帧 arr[:,:,t].T 转置得到直立扇形显示 → np.rint/clip → uint8 PNG；同一患者/视图序列的全部帧继承同一官方患者 split，ED/ES 静态帧不单独纳入",
+      "official_split": "database_split/subgroup_{training,validation,testing}.txt → 400/50/50 患者",
+      "official_split_granularity": "patient",
+      "patient_id_recoverable": true,
+      "view_definition_evidence": "README §3 View（2CH=apical 2-chamber view, 4CH=apical 4-chamber view）与 §3 文件说明（half_sequence 为 ED→ES 多帧序列）",
+      "access_status": "本地可用（已解压，1,000 条 half_sequence 全部解码成功，3,000 帧零失败）",
+      "source_dataset": "CAMUS",
+      "source_id": "K01_CAMUS",
+      "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/CAMUS_public",
+      "extracted_samples": 3000,
+      "extraction_audit": {
+        "source_dataset": "CAMUS",
+        "source_id": "K01_CAMUS",
+        "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/CAMUS_public",
+        "official_split_file": "database_split/subgroup_{training,validation,testing}.txt",
+        "official_split_granularity": "patient",
+        "official_split_patients": {
+          "train": 400,
+          "val": 50,
+          "test": 50
+        },
+        "patient_dirs": 500,
+        "planned_sequences": 1000,
+        "planned_samples": 3000,
+        "extracted_samples": 3000,
+        "extracted_sequences": 1000,
+        "n_frames_distribution": {
+          "10": 4,
+          "11": 5,
+          "12": 11,
+          "13": 28,
+          "14": 34,
+          "15": 65,
+          "16": 76,
+          "17": 99,
+          "18": 134,
+          "19": 104,
+          "20": 121,
+          "21": 85,
+          "22": 76,
+          "23": 50,
+          "24": 27,
+          "25": 24,
+          "26": 17,
+          "27": 13,
+          "28": 8,
+          "29": 4,
+          "30": 4,
+          "31": 2,
+          "32": 2,
+          "33": 3,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "42": 1
+        },
+        "failures": [],
+        "raw_label_counts": {
+          "2CH": 1500,
+          "4CH": 1500
+        },
+        "unified_counts": {
+          "A2C": 1500,
+          "A4C": 1500
+        },
+        "by_split": {
+          "train": 2400,
+          "test": 300,
+          "val": 300
+        },
+        "resolution_shape_counts_top": {
+          "630x519": 429,
+          "551x454": 339,
+          "512x422": 297,
+          "669x552": 216,
+          "590x487": 216,
+          "708x584": 183,
+          "748x616": 147,
+          "669x551": 141,
+          "591x487": 135,
+          "472x390": 111,
+          "433x357": 81,
+          "747x616": 57,
+          "787x649": 54,
+          "394x325": 33,
+          "595x422": 27,
+          "451x422": 24,
+          "732x519": 24,
+          "665x519": 24,
+          "482x422": 24,
+          "417x390": 24
+        },
+        "conversion": "NIfTI half_sequence (H,W,T) float32 [0,255] 读取第 3 维序列；按 uniform_center_k3 选取 0-based 帧索引；逐帧 arr[:,:,t].T 转置得到直立扇形显示；np.rint/clip -> uint8 灰度 PNG；同一患者/视图序列全部帧继承同一官方患者 split",
+        "elapsed_sec": 112.0
+      },
+      "final_samples": 3000,
+      "final_samples_by_split": {
+        "train": 2400,
+        "test": 300,
+        "val": 300
+      },
+      "final_samples_by_class": {
+        "A2C": 1500,
+        "A4C": 1500
+      }
+    },
+    "SegRWMA": {
+      "dataset_name": "SegRWMA (Segment-level Assessment of Regional Wall Motion Abnormality from Echocardiography Images)",
+      "local_version": "本地 extracted/.../wallMotion：198 患者，2D 529 序列 + LVO 567 + MCE 568 对 NIfTI（含 6 个非 2D 异常命名文件）",
+      "data_card_path": "PUBLIC_DATA_ROOT/Stage1_Foundation/N03_SegRWMA/extracted/SegmentLevelSegmentation_echo_dataset/wall_motion_gt.xlsx + 项目 docs/source_registry.csv",
+      "local_data_card_read": true,
+      "official_homepage": "https://github.com/XiaoweiXu/Segment-level-Assessment-of-Regional-Wall-Motion-Abnormality-from-Echocardiography-Images",
+      "license": "CC BY-NC 4.0（下载清单，另见 Kaggle 条款）；仅限非商业研究",
+      "license_summary": "非商业研究用途；按 CC BY-NC 4.0 署名",
+      "label_file": "wallMotion/patient{N}-2D-{A2C,A3C,A4C}_image.nii.gz 文件名视图 token；配套 *_label.nii.gz 为二值分割掩码（T1 不使用，仅核验存在与形状一致）",
+      "label_field": "文件名第 3 段视图标记 A2C/A3C/A4C（2D B-mode 子集）",
+      "media_to_label_key": "文件名 patient{N}-2D-{view}_image.nii.gz；patient{N} 为患者键",
+      "frame_derivation": "NIfTI 序列 arr(H=640,W=480,T) uint8 3D 体（H,W,T axis order）→ 按 uniform_center_k3 取 0-based 第 3 维帧索引 → rot90(arr[:,:,t].T, 2) → uint8 PNG 640×480；同一序列所有帧继承同一患者 split",
+      "official_split": null,
+      "official_split_note": "未在本地数据包中发现官方 train/val/test 划分文件；本任务按患者 ID 以固定种子自建患者级 70/15/15 划分（非官方 split）",
+      "official_split_granularity": "none (self-defined patient-level split used)",
+      "patient_id_recoverable": true,
+      "view_definition_evidence": "原始文件名视图标记 A2C/A3C/A4C；发布数据集定义为三个心尖切面（A2C/A3C/A4C）",
+      "access_status": "本地可用（已解压；2D 子集 529 序列全部读取成功）",
+      "source_dataset": "SegRWMA",
+      "source_id": "N03_SEGRWMA",
+      "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N03_SegRWMA/extracted",
+      "extracted_samples": 1587,
+      "extraction_audit": {
+        "source_dataset": "SegRWMA",
+        "source_id": "N03_SEGRWMA",
+        "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/N03_SegRWMA/extracted",
+        "wallmotion_modality_image_counts": {
+          "2D": 529,
+          "LVO": 567,
+          "MCE": 568
+        },
+        "wallmotion_modality_image_bytes": {
+          "2D": 9075792673,
+          "LVO": 11055443628,
+          "MCE": 16460793512
+        },
+        "excluded_non_2d_modalities": {
+          "LVO": {
+            "image_series": 567,
+            "reason": "not_2D_B_mode_subset"
+          },
+          "MCE": {
+            "image_series": 568,
+            "reason": "not_2D_B_mode_subset"
+          }
+        },
+        "official_split": null,
+        "self_defined_split": {
+          "granularity": "patient",
+          "seed": 20261227,
+          "protocol": "patients sorted by numeric id, shuffled with Python random.Random(seed); first round(0.70*n) train, next round(0.15*n) val, remainder test; all sequences/frames of a patient stay in one split",
+          "patients_by_split": {
+            "train": 136,
+            "val": 29,
+            "test": 29
+          },
+          "sequences_by_split": {
+            "train": 378,
+            "test": 77,
+            "val": 74
+          }
+        },
+        "patient_count": 194,
+        "sequences_2d": 529,
+        "sequences_extracted": 529,
+        "sequences_failed": [],
+        "expected_samples": null,
+        "extracted_samples": 1587,
+        "raw_label_sequence_counts": {
+          "A2C": 162,
+          "A3C": 180,
+          "A4C": 187
+        },
+        "unified_sample_counts": {
+          "A3C": 540,
+          "A2C": 486,
+          "A4C": 561
+        },
+        "frames_per_series_min": 40,
+        "frames_per_series_max": 329,
+        "raw_shape_observed": [
+          640,
+          480,
+          "T"
+        ],
+        "k_frames": 3,
+        "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2",
+        "orientation_transform": "rot90(arr[:,:,t].T, 2) -> (480,640) uint8 PNG",
+        "elapsed_sec": 274.9,
+        "notes": [
+          "SegRWMA 无官方 train/val/test 划分文件；本任务按患者 ID 以固定种子自建 70/15/15 患者级划分，所有序列与帧继承同一患者 split，不宣称官方 split。",
+          "仅使用 2D B-mode 子集（patient*-2D-*）；LVO 与 MCE 子集不纳入 T1 本轮构建。",
+          "切面标签来自原始文件名中的 A2C/A3C/A4C 标记；2D 子集 529 个文件名全部匹配规则，无 '--'/不确定污染。"
+        ]
+      },
+      "final_samples": 1536,
+      "final_samples_by_split": {
+        "train": 1089,
+        "test": 231,
+        "val": 216
+      },
+      "final_samples_by_class": {
+        "A2C": 471,
+        "A3C": 522,
+        "A4C": 543
+      }
+    },
+    "EchoNet-Dynamic": {
+      "dataset_name": "EchoNet-Dynamic",
+      "local_version": "本地 EchoNet-Dynamic.zip（7.04 GB；10,030 AVI 112×112；FileList.csv 10,030 行；VolumeTracings.csv 425,010 行）",
+      "data_card_path": "zip 内 EchoNet-Dynamic/FileList.csv；本地无随包 README；官方数据页 https://echonet.github.io/dynamic/ （2026-12-27 访问核对）",
+      "local_data_card_read": true,
+      "official_homepage": "https://echonet.github.io/dynamic/",
+      "license": "Stanford University School of Medicine EchoNet-Dynamic Dataset Research Use Agreement（需注册接受协议；本地已有 zip）",
+      "license_summary": "Stanford 研究使用协议；不得再分发；仅研究用途",
+      "label_file": "无逐样本切面列；FileList.csv 字段 FileName,EF,ESV,EDV,FrameHeight,FrameWidth,FPS,NumberOfFrames,Split",
+      "label_field": "数据集级固定切面定义（官方数据页：10,030 apical-4-chamber echocardiography videos）；split 字段为官方划分",
+      "media_to_label_key": "FileList.FileName = Videos/<FileName>.avi 基名；Split ∈ {TRAIN,VAL,TEST}",
+      "frame_derivation": "AVI 内 MJPEG 帧，PyAV 解码为 gray ndarray；N=AVI stream.frames（与 FileList.NumberOfFrames 10,030/10,030 一致）；按 uniform_center_k3 取帧索引，container.seek(pts=target) 后解码到 PTS≥target 的帧；保存为 uint8 PNG（112×112）",
+      "official_split": "FileList.Split → TRAIN 7,465 / VAL 1,288 / TEST 1,277 视频",
+      "official_split_granularity": "video (hashed FileName)；本地无患者键",
+      "patient_id_recoverable": false,
+      "view_definition_evidence": "官方数据页（2026-12-27 访问）：'10,030 apical-4-chamber echocardiography videos'；项目数据卡/审计报告一致；无逐样本切面标注列（数据集定义级证据）",
+      "access_status": "本地可用（zip 只读访问，10,030 视频全部解码成功）",
+      "source_dataset": "EchoNet-Dynamic",
+      "source_id": "K02_ECHONET_DYNAMIC",
+      "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K02_EchoNet-Dynamic/EchoNet-Dynamic.zip",
+      "extracted_samples": 30090,
+      "extraction_audit": {
+        "source_dataset": "EchoNet-Dynamic",
+        "source_id": "K02_ECHONET_DYNAMIC",
+        "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K02_EchoNet-Dynamic/EchoNet-Dynamic.zip",
+        "zip_entries_avi": 10030,
+        "filelist_rows": 10030,
+        "raw_label_field": "无逐样本切面列；数据集定义为 apical 4-chamber (A4C) cine videos（官方数据页 + 项目数据卡）",
+        "raw_label_counts": {
+          "A4C_CINE (dataset_defined)": 10030
+        },
+        "official_split_rows": {
+          "val": 1288,
+          "train": 7465,
+          "test": 1277
+        },
+        "official_split_mapping": {
+          "TRAIN": "train",
+          "VAL": "val",
+          "TEST": "test"
+        },
+        "official_split_granularity": "video (hash filename); 本地无患者键",
+        "extracted_samples": 30090,
+        "videos_extracted": 10030,
+        "failures": [],
+        "resolution_distribution": {
+          "112x112": 10030
+        },
+        "frames_stream_vs_csv_mismatch_videos": 0,
+        "frames_stream_vs_csv_mismatch_examples": [],
+        "k_frames": 3,
+        "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N=AVI stream.frames; PyAV seek 到目标帧 PTS 并解码",
+        "elapsed_sec": 200.1,
+        "notes": [
+          "EchoNet-Dynamic 官方数据页说明：10,030 apical-4-chamber echocardiography videos，Stanford；本地 FileList.csv 提供官方 Split（逐视频）与 FPS/NumberOfFrames。",
+          "切面为数据集级固定定义（全库 A4C），无逐样本人工切面标注列；按实施说明 §3.1 在本地视图定义、视频文件、抽帧来源、官方 split 核验后使用。",
+          "帧标签继承自所属 cine 的数据集级 A4C 定义，不代表逐帧人工复核。"
+        ]
+      },
+      "final_samples": 30090,
+      "final_samples_by_split": {
+        "val": 3864,
+        "train": 22395,
+        "test": 3831
+      },
+      "final_samples_by_class": {
+        "A4C": 30090
+      }
+    },
+    "EchoNet-LVH": {
+      "dataset_name": "EchoNet-LVH",
+      "local_version": "本地 EchoNet-LVH.zip（73.79 GB；12,000 AVI；MeasurementsList.csv 46,699 行）",
+      "data_card_path": "zip 内 MeasurementsList.csv；本地无随包 README；官方数据页 https://echonet.github.io/lvh/ （2026-12-27 访问核对）",
+      "local_data_card_read": true,
+      "official_homepage": "https://echonet.github.io/lvh/",
+      "license": "Stanford University School of Medicine EchoNet-LVH Dataset Research Use Agreement（需注册接受协议）",
+      "license_summary": "Stanford 研究使用协议；不得再分发；仅研究用途",
+      "label_file": "无逐样本切面列；MeasurementsList.csv 字段 HashedFileName,Calc,CalcValue,Frame,X1,X2,Y1,Y2,Frames,FPS,Width,Height,split",
+      "label_field": "数据集级固定切面定义（官方数据页：12,000 parasternal-long-axis echocardiography videos）；split 字段为官方划分",
+      "media_to_label_key": "MeasurementsList.HashedFileName = zip 内 Batch{1..4}/<HashedFileName>.avi 基名；每视频所有行 split 唯一一致",
+      "frame_derivation": "AVI 内 MJPEG 帧，PyAV 解码为 gray ndarray；N=AVI stream.frames；按 uniform_center_k3 取帧索引，container.seek(pts=target) 解码；保存为 uint8 PNG（原始分辨率 1024×768 / 800×600 / 512×384 等不缩放）",
+      "official_split": "MeasurementsList.split（逐视频一致）→ train 10,490 / val 1,167 / test 343 视频",
+      "official_split_granularity": "video (HashedFileName)；本地无患者键",
+      "patient_id_recoverable": false,
+      "view_definition_evidence": "官方数据页（2026-12-27 访问）：'12,000 parasternal-long-axis echocardiography videos'；项目数据卡一致；无逐样本切面标注列（数据集定义级证据）",
+      "access_status": "本地可用（zip 只读访问，12,000 视频全部解码成功）",
+      "phi_note": "T1 仅读取 HashedFileName 与 split 两列用于索引与划分；未读取/写入 CalcValue/Frames/FPS 等列（T6 曾记录 12 行 Frames 疑似 PHI、37 行 FPS 空）；本任务产物不包含任何 PHI 字段值。",
+      "source_dataset": "EchoNet-LVH",
+      "source_id": "K03_ECHONET_LVH",
+      "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K03_EchoNet-LVH/EchoNet-LVH.zip",
+      "extracted_samples": 36000,
+      "extraction_audit": {
+        "source_dataset": "EchoNet-LVH",
+        "source_id": "K03_ECHONET_LVH",
+        "source_root_configured": "PUBLIC_DATA_ROOT/Stage1_Foundation/K03_EchoNet-LVH/EchoNet-LVH.zip",
+        "measurements_rows": 46699,
+        "measurements_calc_counts": {
+          "LVIDd": 11807,
+          "IVSd": 11756,
+          "LVPWd": 11746,
+          "LVIDs": 11312,
+          "LVPWs": 46,
+          "IVSs": 32
+        },
+        "raw_label_field": "无逐样本切面列；数据集定义为 parasternal long-axis (PLAX) echocardiography videos（官方数据页 + 项目数据卡）",
+        "raw_label_counts": {
+          "PLAX_CINE (dataset_defined)": 12000
+        },
+        "official_split_rows": {
+          "train": 10490,
+          "val": 1167,
+          "test": 343
+        },
+        "official_split_videos": {
+          "train": 10490,
+          "val": 1167,
+          "test": 343
+        },
+        "official_split_granularity": "video (HashedFileName); 本地无患者键",
+        "extracted_samples": 36000,
+        "videos_extracted": 12000,
+        "failures": [],
+        "resolution_distribution": {
+          "1024x768": 8418,
+          "800x600": 3531,
+          "512x384": 26,
+          "1040x768": 10,
+          "400x300": 7,
+          "1016x708": 1,
+          "640x480": 6,
+          "1024x576": 1
+        },
+        "k_frames": 3,
+        "frame_sampling_rule": "uniform_center_k3: idx_j=floor((j+0.5)*N/3), j=0,1,2; N=AVI stream.frames; PyAV seek 到目标帧 PTS 并解码",
+        "elapsed_sec": 1167.0,
+        "notes": [
+          "EchoNet-LVH 官方数据页：12,000 parasternal-long-axis echocardiography videos，Stanford Medicine；本地 MeasurementsList.csv 提供逐视频一致的官方 split（train/val/test）。",
+          "T1 仅读取 MeasurementsList.csv 的 HashedFileName 与 split 列用于划分与索引；未读取/转移 CalcValue、Frames、FPS 等字段，不涉及 T6 报告中的疑似 PHI 字段。",
+          "AVI 容器时间基（PTS/时长）与 CSV FPS 存在不一致，本任务不提供 timestamp_sec，仅保留 0-based frame_index 与 n_frames（AVI 流实际帧数）。"
+        ]
+      },
+      "final_samples": 36000,
+      "final_samples_by_split": {
+        "test": 1029,
+        "val": 3501,
+        "train": 31470
+      },
+      "final_samples_by_class": {
+        "PLAX": 36000
+      }
+    }
+  },
+  "split_protocol": {
+    "EV9V": {
+      "basis": "official raw/{train_labeled,validation_labeled,test_labeled}.txt",
+      "mapping": {
+        "validation": "val"
+      },
+      "granularity": "video（官方 README 称按患者划分 504/72/127，本地无患者键无法复核）",
+      "video_counts": {
+        "train": {
+          "A4C": 858,
+          "A5C": 217,
+          "PASA": 212,
+          "PLHLA": 1120,
+          "PMASA": 317,
+          "PMPALA": 319,
+          "PMVLSA": 262,
+          "PPMLSA": 183,
+          "SC4C": 195
+        },
+        "val": {
+          "A4C": 148,
+          "A5C": 29,
+          "PASA": 16,
+          "PLHLA": 185,
+          "PMASA": 50,
+          "PMPALA": 46,
+          "PMVLSA": 32,
+          "PPMLSA": 41,
+          "SC4C": 20
+        },
+        "test": {
+          "A4C": 231,
+          "A5C": 40,
+          "PASA": 41,
+          "PLHLA": 275,
+          "PMASA": 72,
+          "PMPALA": 88,
+          "PMVLSA": 50,
+          "PPMLSA": 56,
+          "SC4C": 35
+        }
+      }
+    },
+    "CAMUS": {
+      "basis": "official database_split/subgroup_{training,validation,testing}.txt",
+      "mapping": {
+        "training": "train",
+        "validation": "val",
+        "testing": "test"
+      },
+      "granularity": "patient",
+      "patient_counts": {
+        "train": 400,
+        "val": 50,
+        "test": 50
+      }
+    },
+    "SegRWMA": {
+      "basis": "SELF-DEFINED patient-level split（无官方 split 文件；非官方）",
+      "mapping": {},
+      "granularity": "patient",
+      "seed": 20261227,
+      "protocol": "patients sorted by numeric id, shuffled with Python random.Random(seed); first round(0.70*n) train, next round(0.15*n) val, remainder test; all sequences/frames of a patient stay in one split",
+      "patient_counts_at_extraction": {
+        "train": 136,
+        "val": 29,
+        "test": 29
+      },
+      "patient_counts_final": {
+        "train": 132,
+        "val": 29,
+        "test": 29,
+        "total": 190
+      },
+      "sequence_counts": {
+        "train": 378,
+        "test": 77,
+        "val": 74
+      },
+      "note": "同一患者全部序列/帧同一 split；如官方后续发布划分需重新对齐；最终患者数 < 194 是因 4 名患者全部抽中帧为空白/常数帧被构建期 QC 排除（patient81/112/130/166）"
+    },
+    "EchoNet-Dynamic": {
+      "basis": "official FileList.csv Split column",
+      "mapping": {
+        "TRAIN": "train",
+        "VAL": "val",
+        "TEST": "test"
+      },
+      "granularity": "video (hashed FileName)",
+      "video_counts": {
+        "val": 1288,
+        "train": 7465,
+        "test": 1277
+      }
+    },
+    "EchoNet-LVH": {
+      "basis": "official MeasurementsList.csv split column（每视频所有行一致）",
+      "mapping": {},
+      "granularity": "video (HashedFileName)",
+      "video_counts": {
+        "train": 10490,
+        "val": 1167,
+        "test": 343
+      }
+    },
+    "splits_output": [
+      "train",
+      "val",
+      "test"
+    ]
+  },
+  "frame_sampling_protocol": {
+    "k_frames": 3,
+    "rule_name": "uniform_center_k3",
+    "formula": "idx_j = floor((j + 0.5) * N / 3), j = 0,1,2; if N < 3: all frames 0..N-1（不复制）",
+    "index_base": 0,
+    "applies_to": [
+      "EV9V",
+      "CAMUS",
+      "SegRWMA",
+      "EchoNet-Dynamic",
+      "EchoNet-LVH"
+    ],
+    "static_sources": "无（v1.1.0 起 CAMUS 亦从 half_sequence 多帧序列抽帧；ED/ES 静态帧不单独纳入，因其为 half_sequence 首/尾帧）",
+    "camus_source_file": "database_nifti/patientXXXX/patientXXXX_{2CH,4CH}_half_sequence.nii.gz (H,W,T)，T=10–42（1,000 条序列，3,000 帧）",
+    "timestamp_policy": "EV9V 按 README 声明 30 fps 记录 timestamp_sec=frame_index/30；EchoNet-Dynamic 按 FileList.FPS 记录；CAMUS/SegRWMA/EchoNet-LVH 未使用/不可靠的来源帧率，timestamp_sec=null（保留 frame_index 与 n_frames；CAMUS frame_index 为 half_sequence 内 0-based 序列帧顺序）",
+    "split_inheritance": "同一 cine/序列/患者派生全部帧继承同一 split；不随机分散"
+  },
+  "counts": {
+    "total_samples": 85233,
+    "n_classes_present": 10,
+    "classes_present": [
+      "PLAX",
+      "PMPALA",
+      "PSAX_MV",
+      "PSAX_PM",
+      "PSAX_APICAL",
+      "A4C",
+      "A5C",
+      "SC4C",
+      "A2C",
+      "A3C"
+    ],
+    "classes_absent": [],
+    "resolution_by_source": {
+      "EV9V": {
+        "total": 14607,
+        "n_distinct": 1,
+        "counts": {
+          "320x240": 14607
+        }
+      },
+      "CAMUS": {
+        "total": 3000,
+        "n_distinct": 74,
+        "counts": {
+          "630x519": 429,
+          "551x454": 339,
+          "512x422": 297,
+          "669x552": 216,
+          "590x487": 216,
+          "708x584": 183,
+          "748x616": 147,
+          "669x551": 141,
+          "591x487": 135,
+          "472x390": 111,
+          "433x357": 81,
+          "747x616": 57,
+          "787x649": 54,
+          "394x325": 33,
+          "595x422": 27,
+          "451x422": 24,
+          "732x519": 24,
+          "665x519": 24,
+          "482x422": 24,
+          "417x390": 24,
+          "472x389": 18,
+          "641x454": 15,
+          "869x616": 15,
+          "686x487": 15,
+          "382x357": 15,
+          "540x422": 15,
+          "624x487": 12,
+          "582x454": 12,
+          "473x389": 12,
+          "486x454": 12,
+          "865x714": 12,
+          "354x292": 12,
+          "355x357": 12,
+          "556x487": 12,
+          "511x422": 12,
+          "748x584": 9,
+          "388x389": 9,
+          "541x422": 9,
+          "707x551": 9,
+          "593x519": 9,
+          "521x487": 9,
+          "519x454": 9,
+          "420x422": 9,
+          "549x389": 6,
+          "1181x973": 6,
+          "499x389": 6,
+          "673x390": 6,
+          "719x454": 6,
+          "355x292": 6,
+          "487x454": 6,
+          "387x389": 6,
+          "640x454": 6,
+          "445x390": 6,
+          "387x422": 6,
+          "323x325": 6,
+          "630x552": 6,
+          "623x487": 6,
+          "667x584": 6,
+          "550x454": 6,
+          "458x325": 3,
+          "842x487": 3,
+          "729x422": 3,
+          "915x649": 3,
+          "457x357": 3,
+          "706x552": 3,
+          "746x617": 3,
+          "417x454": 3,
+          "778x552": 3,
+          "554x519": 3,
+          "450x422": 3,
+          "898x519": 3,
+          "785x454": 3,
+          "873x552": 3,
+          "616x390": 3
+        }
+      },
+      "SegRWMA": {
+        "total": 1536,
+        "n_distinct": 2,
+        "counts": {
+          "640x480": 1275,
+          "800x600": 261
+        }
+      },
+      "EchoNet-Dynamic": {
+        "total": 30090,
+        "n_distinct": 1,
+        "counts": {
+          "112x112": 30090
+        }
+      },
+      "EchoNet-LVH": {
+        "total": 36000,
+        "n_distinct": 8,
+        "counts": {
+          "1024x768": 25254,
+          "800x600": 10593,
+          "512x384": 78,
+          "1040x768": 30,
+          "400x300": 21,
+          "640x480": 18,
+          "1016x708": 3,
+          "1024x576": 3
+        }
+      }
+    },
+    "by_split": {
+      "train": {
+        "n_samples": 67767,
+        "by_class": {
+          "PLAX": 34830,
+          "PMPALA": 957,
+          "PSAX_MV": 786,
+          "PSAX_PM": 549,
+          "PSAX_APICAL": 951,
+          "A4C": 26547,
+          "A5C": 651,
+          "SC4C": 585,
+          "A2C": 1542,
+          "A3C": 369
+        },
+        "by_class_ratio": {
+          "PLAX": 0.513967,
+          "PMPALA": 0.014122,
+          "PSAX_MV": 0.011599,
+          "PSAX_PM": 0.008101,
+          "PSAX_APICAL": 0.014033,
+          "A4C": 0.391739,
+          "A5C": 0.009606,
+          "SC4C": 0.008633,
+          "A2C": 0.022754,
+          "A3C": 0.005445
+        },
+        "by_source": {
+          "CAMUS": 2400,
+          "EV9V": 10413,
+          "EchoNet-Dynamic": 22395,
+          "EchoNet-LVH": 31470,
+          "SegRWMA": 1089
+        },
+        "by_source_class": {
+          "CAMUS": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 1200,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 1200,
+            "A3C": 0
+          },
+          "EV9V": {
+            "PLAX": 3360,
+            "PMPALA": 957,
+            "PSAX_MV": 786,
+            "PSAX_PM": 549,
+            "PSAX_APICAL": 951,
+            "A4C": 2574,
+            "A5C": 651,
+            "SC4C": 585,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-Dynamic": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 22395,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-LVH": {
+            "PLAX": 31470,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 0,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "SegRWMA": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 378,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 342,
+            "A3C": 369
+          }
+        },
+        "by_answer_letter": {
+          "A": 6850,
+          "B": 6733,
+          "C": 6915,
+          "D": 6743,
+          "E": 6920,
+          "F": 6613,
+          "G": 6746,
+          "H": 6708,
+          "I": 6779,
+          "J": 6760
+        },
+        "by_answer_letter_ratio": {
+          "A": 0.101082,
+          "B": 0.099355,
+          "C": 0.102041,
+          "D": 0.099503,
+          "E": 0.102115,
+          "F": 0.097584,
+          "G": 0.099547,
+          "H": 0.098986,
+          "I": 0.100034,
+          "J": 0.099754
+        },
+        "class_x_answer_letter": {
+          "PLAX": {
+            "A": 3535,
+            "B": 3435,
+            "C": 3531,
+            "D": 3445,
+            "E": 3548,
+            "F": 3462,
+            "G": 3507,
+            "H": 3482,
+            "I": 3411,
+            "J": 3474
+          },
+          "PMPALA": {
+            "A": 92,
+            "B": 93,
+            "C": 93,
+            "D": 72,
+            "E": 104,
+            "F": 81,
+            "G": 105,
+            "H": 115,
+            "I": 109,
+            "J": 93
+          },
+          "PSAX_MV": {
+            "A": 62,
+            "B": 69,
+            "C": 85,
+            "D": 82,
+            "E": 79,
+            "F": 86,
+            "G": 85,
+            "H": 68,
+            "I": 75,
+            "J": 95
+          },
+          "PSAX_PM": {
+            "A": 44,
+            "B": 69,
+            "C": 57,
+            "D": 43,
+            "E": 68,
+            "F": 53,
+            "G": 67,
+            "H": 41,
+            "I": 60,
+            "J": 47
+          },
+          "PSAX_APICAL": {
+            "A": 114,
+            "B": 100,
+            "C": 93,
+            "D": 72,
+            "E": 84,
+            "F": 95,
+            "G": 100,
+            "H": 100,
+            "I": 95,
+            "J": 98
+          },
+          "A4C": {
+            "A": 2705,
+            "B": 2694,
+            "C": 2732,
+            "D": 2687,
+            "E": 2723,
+            "F": 2511,
+            "G": 2572,
+            "H": 2594,
+            "I": 2687,
+            "J": 2642
+          },
+          "A5C": {
+            "A": 54,
+            "B": 55,
+            "C": 63,
+            "D": 78,
+            "E": 52,
+            "F": 64,
+            "G": 74,
+            "H": 72,
+            "I": 75,
+            "J": 64
+          },
+          "SC4C": {
+            "A": 55,
+            "B": 43,
+            "C": 69,
+            "D": 66,
+            "E": 60,
+            "F": 66,
+            "G": 44,
+            "H": 58,
+            "I": 74,
+            "J": 50
+          },
+          "A2C": {
+            "A": 150,
+            "B": 148,
+            "C": 151,
+            "D": 165,
+            "E": 161,
+            "F": 161,
+            "G": 154,
+            "H": 150,
+            "I": 145,
+            "J": 157
+          },
+          "A3C": {
+            "A": 39,
+            "B": 27,
+            "C": 41,
+            "D": 33,
+            "E": 41,
+            "F": 34,
+            "G": 38,
+            "H": 28,
+            "I": 48,
+            "J": 40
+          }
+        }
+      },
+      "val": {
+        "n_samples": 9534,
+        "by_class": {
+          "PLAX": 4056,
+          "PMPALA": 138,
+          "PSAX_MV": 96,
+          "PSAX_PM": 123,
+          "PSAX_APICAL": 150,
+          "A4C": 4539,
+          "A5C": 87,
+          "SC4C": 60,
+          "A2C": 210,
+          "A3C": 75
+        },
+        "by_class_ratio": {
+          "PLAX": 0.425425,
+          "PMPALA": 0.014475,
+          "PSAX_MV": 0.010069,
+          "PSAX_PM": 0.012901,
+          "PSAX_APICAL": 0.015733,
+          "A4C": 0.476086,
+          "A5C": 0.009125,
+          "SC4C": 0.006293,
+          "A2C": 0.022026,
+          "A3C": 0.007867
+        },
+        "by_source": {
+          "CAMUS": 300,
+          "EV9V": 1653,
+          "EchoNet-Dynamic": 3864,
+          "EchoNet-LVH": 3501,
+          "SegRWMA": 216
+        },
+        "by_source_class": {
+          "CAMUS": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 150,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 150,
+            "A3C": 0
+          },
+          "EV9V": {
+            "PLAX": 555,
+            "PMPALA": 138,
+            "PSAX_MV": 96,
+            "PSAX_PM": 123,
+            "PSAX_APICAL": 150,
+            "A4C": 444,
+            "A5C": 87,
+            "SC4C": 60,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-Dynamic": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 3864,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-LVH": {
+            "PLAX": 3501,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 0,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "SegRWMA": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 81,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 60,
+            "A3C": 75
+          }
+        },
+        "by_answer_letter": {
+          "A": 938,
+          "B": 929,
+          "C": 942,
+          "D": 968,
+          "E": 953,
+          "F": 927,
+          "G": 960,
+          "H": 926,
+          "I": 1000,
+          "J": 991
+        },
+        "by_answer_letter_ratio": {
+          "A": 0.098385,
+          "B": 0.097441,
+          "C": 0.098804,
+          "D": 0.101531,
+          "E": 0.099958,
+          "F": 0.097231,
+          "G": 0.100692,
+          "H": 0.097126,
+          "I": 0.104888,
+          "J": 0.103944
+        },
+        "class_x_answer_letter": {
+          "PLAX": {
+            "A": 401,
+            "B": 388,
+            "C": 381,
+            "D": 436,
+            "E": 401,
+            "F": 423,
+            "G": 391,
+            "H": 389,
+            "I": 424,
+            "J": 422
+          },
+          "PMPALA": {
+            "A": 11,
+            "B": 17,
+            "C": 14,
+            "D": 14,
+            "E": 22,
+            "F": 9,
+            "G": 13,
+            "H": 10,
+            "I": 13,
+            "J": 15
+          },
+          "PSAX_MV": {
+            "A": 14,
+            "B": 9,
+            "C": 10,
+            "D": 12,
+            "E": 6,
+            "F": 11,
+            "G": 4,
+            "H": 12,
+            "I": 8,
+            "J": 10
+          },
+          "PSAX_PM": {
+            "A": 11,
+            "B": 21,
+            "C": 10,
+            "D": 11,
+            "E": 6,
+            "F": 13,
+            "G": 17,
+            "H": 10,
+            "I": 15,
+            "J": 9
+          },
+          "PSAX_APICAL": {
+            "A": 23,
+            "B": 11,
+            "C": 12,
+            "D": 13,
+            "E": 13,
+            "F": 12,
+            "G": 17,
+            "H": 17,
+            "I": 13,
+            "J": 19
+          },
+          "A4C": {
+            "A": 441,
+            "B": 443,
+            "C": 469,
+            "D": 427,
+            "E": 457,
+            "F": 436,
+            "G": 466,
+            "H": 454,
+            "I": 470,
+            "J": 476
+          },
+          "A5C": {
+            "A": 3,
+            "B": 15,
+            "C": 12,
+            "D": 8,
+            "E": 10,
+            "F": 7,
+            "G": 7,
+            "H": 6,
+            "I": 9,
+            "J": 10
+          },
+          "SC4C": {
+            "A": 5,
+            "B": 4,
+            "C": 7,
+            "D": 9,
+            "E": 8,
+            "F": 3,
+            "G": 6,
+            "H": 1,
+            "I": 11,
+            "J": 6
+          },
+          "A2C": {
+            "A": 23,
+            "B": 18,
+            "C": 15,
+            "D": 29,
+            "E": 20,
+            "F": 8,
+            "G": 29,
+            "H": 19,
+            "I": 30,
+            "J": 19
+          },
+          "A3C": {
+            "A": 6,
+            "B": 3,
+            "C": 12,
+            "D": 9,
+            "E": 10,
+            "F": 5,
+            "G": 10,
+            "H": 8,
+            "I": 7,
+            "J": 5
+          }
+        }
+      },
+      "test": {
+        "n_samples": 7932,
+        "by_class": {
+          "PLAX": 1854,
+          "PMPALA": 264,
+          "PSAX_MV": 150,
+          "PSAX_PM": 168,
+          "PSAX_APICAL": 216,
+          "A4C": 4758,
+          "A5C": 120,
+          "SC4C": 105,
+          "A2C": 219,
+          "A3C": 78
+        },
+        "by_class_ratio": {
+          "PLAX": 0.233737,
+          "PMPALA": 0.033283,
+          "PSAX_MV": 0.018911,
+          "PSAX_PM": 0.02118,
+          "PSAX_APICAL": 0.027231,
+          "A4C": 0.599849,
+          "A5C": 0.015129,
+          "SC4C": 0.013238,
+          "A2C": 0.02761,
+          "A3C": 0.009834
+        },
+        "by_source": {
+          "CAMUS": 300,
+          "EV9V": 2541,
+          "EchoNet-Dynamic": 3831,
+          "EchoNet-LVH": 1029,
+          "SegRWMA": 231
+        },
+        "by_source_class": {
+          "CAMUS": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 150,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 150,
+            "A3C": 0
+          },
+          "EV9V": {
+            "PLAX": 825,
+            "PMPALA": 264,
+            "PSAX_MV": 150,
+            "PSAX_PM": 168,
+            "PSAX_APICAL": 216,
+            "A4C": 693,
+            "A5C": 120,
+            "SC4C": 105,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-Dynamic": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 3831,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "EchoNet-LVH": {
+            "PLAX": 1029,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 0,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 0,
+            "A3C": 0
+          },
+          "SegRWMA": {
+            "PLAX": 0,
+            "PMPALA": 0,
+            "PSAX_MV": 0,
+            "PSAX_PM": 0,
+            "PSAX_APICAL": 0,
+            "A4C": 84,
+            "A5C": 0,
+            "SC4C": 0,
+            "A2C": 69,
+            "A3C": 78
+          }
+        },
+        "by_answer_letter": {
+          "A": 835,
+          "B": 786,
+          "C": 793,
+          "D": 760,
+          "E": 791,
+          "F": 771,
+          "G": 766,
+          "H": 832,
+          "I": 755,
+          "J": 843
+        },
+        "by_answer_letter_ratio": {
+          "A": 0.10527,
+          "B": 0.099092,
+          "C": 0.099975,
+          "D": 0.095814,
+          "E": 0.099723,
+          "F": 0.097201,
+          "G": 0.096571,
+          "H": 0.104892,
+          "I": 0.095184,
+          "J": 0.106278
+        },
+        "class_x_answer_letter": {
+          "PLAX": {
+            "A": 213,
+            "B": 185,
+            "C": 182,
+            "D": 162,
+            "E": 181,
+            "F": 193,
+            "G": 181,
+            "H": 175,
+            "I": 185,
+            "J": 197
+          },
+          "PMPALA": {
+            "A": 26,
+            "B": 20,
+            "C": 29,
+            "D": 20,
+            "E": 27,
+            "F": 38,
+            "G": 23,
+            "H": 27,
+            "I": 22,
+            "J": 32
+          },
+          "PSAX_MV": {
+            "A": 12,
+            "B": 18,
+            "C": 14,
+            "D": 10,
+            "E": 14,
+            "F": 14,
+            "G": 21,
+            "H": 14,
+            "I": 12,
+            "J": 21
+          },
+          "PSAX_PM": {
+            "A": 15,
+            "B": 18,
+            "C": 14,
+            "D": 14,
+            "E": 14,
+            "F": 22,
+            "G": 18,
+            "H": 19,
+            "I": 13,
+            "J": 21
+          },
+          "PSAX_APICAL": {
+            "A": 13,
+            "B": 28,
+            "C": 20,
+            "D": 19,
+            "E": 20,
+            "F": 11,
+            "G": 33,
+            "H": 26,
+            "I": 19,
+            "J": 27
+          },
+          "A4C": {
+            "A": 505,
+            "B": 460,
+            "C": 489,
+            "D": 490,
+            "E": 483,
+            "F": 446,
+            "G": 438,
+            "H": 502,
+            "I": 460,
+            "J": 485
+          },
+          "A5C": {
+            "A": 10,
+            "B": 16,
+            "C": 11,
+            "D": 8,
+            "E": 12,
+            "F": 12,
+            "G": 11,
+            "H": 16,
+            "I": 7,
+            "J": 17
+          },
+          "SC4C": {
+            "A": 11,
+            "B": 13,
+            "C": 7,
+            "D": 12,
+            "E": 7,
+            "F": 8,
+            "G": 11,
+            "H": 15,
+            "I": 8,
+            "J": 13
+          },
+          "A2C": {
+            "A": 21,
+            "B": 21,
+            "C": 21,
+            "D": 17,
+            "E": 27,
+            "F": 18,
+            "G": 21,
+            "H": 31,
+            "I": 24,
+            "J": 18
+          },
+          "A3C": {
+            "A": 9,
+            "B": 7,
+            "C": 6,
+            "D": 8,
+            "E": 6,
+            "F": 9,
+            "G": 9,
+            "H": 7,
+            "I": 5,
+            "J": 12
+          }
+        }
+      }
+    },
+    "by_class": {
+      "PLAX": 40740,
+      "PMPALA": 1359,
+      "PSAX_MV": 1032,
+      "PSAX_PM": 840,
+      "PSAX_APICAL": 1317,
+      "A4C": 35844,
+      "A5C": 858,
+      "SC4C": 750,
+      "A2C": 1971,
+      "A3C": 522
+    },
+    "by_source": {
+      "CAMUS": 3000,
+      "EV9V": 14607,
+      "EchoNet-Dynamic": 30090,
+      "EchoNet-LVH": 36000,
+      "SegRWMA": 1536
+    },
+    "by_class_source": {
+      "PLAX": {
+        "EV9V": 4740,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 36000
+      },
+      "PMPALA": {
+        "EV9V": 1359,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "PSAX_MV": {
+        "EV9V": 1032,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "PSAX_PM": {
+        "EV9V": 840,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "PSAX_APICAL": {
+        "EV9V": 1317,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "A4C": {
+        "EV9V": 3711,
+        "CAMUS": 1500,
+        "SegRWMA": 543,
+        "EchoNet-Dynamic": 30090,
+        "EchoNet-LVH": 0
+      },
+      "A5C": {
+        "EV9V": 858,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "SC4C": {
+        "EV9V": 750,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "A2C": {
+        "EV9V": 0,
+        "CAMUS": 1500,
+        "SegRWMA": 471,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      },
+      "A3C": {
+        "EV9V": 0,
+        "CAMUS": 0,
+        "SegRWMA": 522,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      }
+    },
+    "by_source_class": {
+      "CAMUS": {
+        "PLAX": 0,
+        "PMPALA": 0,
+        "PSAX_MV": 0,
+        "PSAX_PM": 0,
+        "PSAX_APICAL": 0,
+        "A4C": 1500,
+        "A5C": 0,
+        "SC4C": 0,
+        "A2C": 1500,
+        "A3C": 0
+      },
+      "EV9V": {
+        "PLAX": 4740,
+        "PMPALA": 1359,
+        "PSAX_MV": 1032,
+        "PSAX_PM": 840,
+        "PSAX_APICAL": 1317,
+        "A4C": 3711,
+        "A5C": 858,
+        "SC4C": 750,
+        "A2C": 0,
+        "A3C": 0
+      },
+      "EchoNet-Dynamic": {
+        "PLAX": 0,
+        "PMPALA": 0,
+        "PSAX_MV": 0,
+        "PSAX_PM": 0,
+        "PSAX_APICAL": 0,
+        "A4C": 30090,
+        "A5C": 0,
+        "SC4C": 0,
+        "A2C": 0,
+        "A3C": 0
+      },
+      "EchoNet-LVH": {
+        "PLAX": 36000,
+        "PMPALA": 0,
+        "PSAX_MV": 0,
+        "PSAX_PM": 0,
+        "PSAX_APICAL": 0,
+        "A4C": 0,
+        "A5C": 0,
+        "SC4C": 0,
+        "A2C": 0,
+        "A3C": 0
+      },
+      "SegRWMA": {
+        "PLAX": 0,
+        "PMPALA": 0,
+        "PSAX_MV": 0,
+        "PSAX_PM": 0,
+        "PSAX_APICAL": 0,
+        "A4C": 543,
+        "A5C": 0,
+        "SC4C": 0,
+        "A2C": 471,
+        "A3C": 522
+      }
+    },
+    "by_answer_letter": {
+      "A": 8623,
+      "B": 8448,
+      "C": 8650,
+      "D": 8471,
+      "E": 8664,
+      "F": 8311,
+      "G": 8472,
+      "H": 8466,
+      "I": 8534,
+      "J": 8594
+    },
+    "class_x_answer_letter": {
+      "PLAX": {
+        "A": 4149,
+        "B": 4008,
+        "C": 4094,
+        "D": 4043,
+        "E": 4130,
+        "F": 4078,
+        "G": 4079,
+        "H": 4046,
+        "I": 4020,
+        "J": 4093
+      },
+      "PMPALA": {
+        "A": 129,
+        "B": 130,
+        "C": 136,
+        "D": 106,
+        "E": 153,
+        "F": 128,
+        "G": 141,
+        "H": 152,
+        "I": 144,
+        "J": 140
+      },
+      "PSAX_MV": {
+        "A": 88,
+        "B": 96,
+        "C": 109,
+        "D": 104,
+        "E": 99,
+        "F": 111,
+        "G": 110,
+        "H": 94,
+        "I": 95,
+        "J": 126
+      },
+      "PSAX_PM": {
+        "A": 70,
+        "B": 108,
+        "C": 81,
+        "D": 68,
+        "E": 88,
+        "F": 88,
+        "G": 102,
+        "H": 70,
+        "I": 88,
+        "J": 77
+      },
+      "PSAX_APICAL": {
+        "A": 150,
+        "B": 139,
+        "C": 125,
+        "D": 104,
+        "E": 117,
+        "F": 118,
+        "G": 150,
+        "H": 143,
+        "I": 127,
+        "J": 144
+      },
+      "A4C": {
+        "A": 3651,
+        "B": 3597,
+        "C": 3690,
+        "D": 3604,
+        "E": 3663,
+        "F": 3393,
+        "G": 3476,
+        "H": 3550,
+        "I": 3617,
+        "J": 3603
+      },
+      "A5C": {
+        "A": 67,
+        "B": 86,
+        "C": 86,
+        "D": 94,
+        "E": 74,
+        "F": 83,
+        "G": 92,
+        "H": 94,
+        "I": 91,
+        "J": 91
+      },
+      "SC4C": {
+        "A": 71,
+        "B": 60,
+        "C": 83,
+        "D": 87,
+        "E": 75,
+        "F": 77,
+        "G": 61,
+        "H": 74,
+        "I": 93,
+        "J": 69
+      },
+      "A2C": {
+        "A": 194,
+        "B": 187,
+        "C": 187,
+        "D": 211,
+        "E": 208,
+        "F": 187,
+        "G": 204,
+        "H": 200,
+        "I": 199,
+        "J": 194
+      },
+      "A3C": {
+        "A": 54,
+        "B": 37,
+        "C": 59,
+        "D": 50,
+        "E": 57,
+        "F": 48,
+        "G": 57,
+        "H": 43,
+        "I": 60,
+        "J": 57
+      }
+    },
+    "groups": {
+      "overall": {
+        "EV9V": {
+          "samples": 14607,
+          "unique_videos_or_series": 4869,
+          "unique_patients_known": null
+        },
+        "CAMUS": {
+          "samples": 3000,
+          "unique_videos_or_series": 1000,
+          "unique_patients_known": 500
+        },
+        "SegRWMA": {
+          "samples": 1536,
+          "unique_videos_or_series": 512,
+          "unique_patients_known": 190
+        },
+        "EchoNet-Dynamic": {
+          "samples": 30090,
+          "unique_videos_or_series": 10030,
+          "unique_patients_known": null
+        },
+        "EchoNet-LVH": {
+          "samples": 36000,
+          "unique_videos_or_series": 12000,
+          "unique_patients_known": null
+        }
+      },
+      "by_split": {
+        "train": {
+          "EV9V": {
+            "samples": 10413,
+            "unique_videos_or_series": 3471,
+            "unique_patients_known": null
+          },
+          "CAMUS": {
+            "samples": 2400,
+            "unique_videos_or_series": 800,
+            "unique_patients_known": 400
+          },
+          "SegRWMA": {
+            "samples": 1089,
+            "unique_videos_or_series": 363,
+            "unique_patients_known": 132
+          },
+          "EchoNet-Dynamic": {
+            "samples": 22395,
+            "unique_videos_or_series": 7465,
+            "unique_patients_known": null
+          },
+          "EchoNet-LVH": {
+            "samples": 31470,
+            "unique_videos_or_series": 10490,
+            "unique_patients_known": null
+          }
+        },
+        "val": {
+          "EV9V": {
+            "samples": 1653,
+            "unique_videos_or_series": 551,
+            "unique_patients_known": null
+          },
+          "CAMUS": {
+            "samples": 300,
+            "unique_videos_or_series": 100,
+            "unique_patients_known": 50
+          },
+          "SegRWMA": {
+            "samples": 216,
+            "unique_videos_or_series": 72,
+            "unique_patients_known": 29
+          },
+          "EchoNet-Dynamic": {
+            "samples": 3864,
+            "unique_videos_or_series": 1288,
+            "unique_patients_known": null
+          },
+          "EchoNet-LVH": {
+            "samples": 3501,
+            "unique_videos_or_series": 1167,
+            "unique_patients_known": null
+          }
+        },
+        "test": {
+          "EV9V": {
+            "samples": 2541,
+            "unique_videos_or_series": 847,
+            "unique_patients_known": null
+          },
+          "CAMUS": {
+            "samples": 300,
+            "unique_videos_or_series": 100,
+            "unique_patients_known": 50
+          },
+          "SegRWMA": {
+            "samples": 231,
+            "unique_videos_or_series": 77,
+            "unique_patients_known": 29
+          },
+          "EchoNet-Dynamic": {
+            "samples": 3831,
+            "unique_videos_or_series": 1277,
+            "unique_patients_known": null
+          },
+          "EchoNet-LVH": {
+            "samples": 1029,
+            "unique_videos_or_series": 343,
+            "unique_patients_known": null
+          }
+        }
+      }
+    }
+  },
+  "exclusions": {
+    "total_excluded_or_isolated": {
+      "EV9V_PASA_videos": 269,
+      "EV9V_PASA_frames": 37248,
+      "SegRWMA_non_2D_series": {
+        "LVO": 567,
+        "MCE": 568
+      },
+      "EchoVQA_mapping_entries_isolated": 14299,
+      "EchoVQA_local_own_images_isolated": 11473,
+      "build_time_blank_frames_removed": 42,
+      "build_time_blank_frames_removed_by_source": {
+        "SegRWMA": 42
+      },
+      "build_time_exact_duplicates_removed": 9,
+      "build_time_exact_duplicates_removed_by_source": {
+        "SegRWMA": 9
+      },
+      "corrupted_or_unreadable_media": 0,
+      "decode_failures": {
+        "EV9V_bad_jpeg_members": 0,
+        "CAMUS": 0,
+        "SegRWMA": 0,
+        "EchoNet-Dynamic": 0,
+        "EchoNet-LVH": 0
+      }
+    },
+    "build_time_content_qc": {
+      "method": "per-image grayscale stats (min,max,std) + SHA-256 over file bytes; computed by scripts/t1_view_classification/build_t1_assemble.py::inspect_images",
+      "blank_rule": "mx - mn <= 2 OR std < 1.0 OR max < 5 (uint8 grayscale)",
+      "blank_frames_removed": [
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A2C_f00023",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A2C/00023.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A2C_f00069",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A2C/00069.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A2C_f00115",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A2C/00115.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0623,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A3C_f00023",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A3C/00023.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A3C_f00069",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A3C/00069.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A3C_f00115",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A3C/00115.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0685,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A4C_f00026",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A4C/00026.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A4C_f00080",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A4C/00080.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient112-2D-A4C_f00134",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient112-2D-A4C/00134.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0743,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A2C_f00021",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A2C/00021.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A2C_f00064",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A2C/00064.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A2C_f00107",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A2C/00107.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0725,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A3C_f00021",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A3C/00021.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A3C_f00064",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A3C/00064.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A3C_f00107",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A3C/00107.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0653,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A4C_f00022",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A4C/00022.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A4C_f00067",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A4C/00067.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient130-2D-A4C_f00112",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient130-2D-A4C/00112.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0705,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A2C_f00020",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A2C/00020.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A2C_f00062",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A2C/00062.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A2C_f00103",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A2C/00103.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0681,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A3C_f00020",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A3C/00020.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A3C_f00062",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A3C/00062.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A3C_f00104",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A3C/00104.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A4C_f00022",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A4C/00022.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A4C_f00066",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A4C/00066.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient166-2D-A4C_f00110",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient166-2D-A4C/00110.png",
+          "min": 0,
+          "max": 1,
+          "std": 0.0682,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A2C_f00023",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A2C/00023.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A2C_f00070",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A2C/00070.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A2C_f00117",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A2C/00117.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A3C_f00023",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A3C/00023.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A3C_f00070",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A3C/00070.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A3C_f00116",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A3C/00116.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A4C_f00019",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A4C/00019.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A4C_f00059",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A4C/00059.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient81-2D-A4C_f00099",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient81-2D-A4C/00099.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A2C_f00019",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A2C/00019.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A2C_f00057",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A2C/00057.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A2C_f00095",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A2C",
+          "unified_view_code": "A2C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A2C/00095.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A3C_f00019",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A3C/00019.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A3C_f00057",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A3C/00057.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient84-2D-A3C_f00095",
+          "source_dataset": "SegRWMA",
+          "split": "val",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient84-2D-A3C/00095.png",
+          "min": 0,
+          "max": 0,
+          "std": 0.0,
+          "reason_code": "blank_or_near_constant_frame"
+        }
+      ],
+      "duplicate_rule": "exact SHA-256 equal: keep one per hash, priority test > val > train, then lexicographically smallest sample_id",
+      "duplicate_groups_before_dedupe": [
+        {
+          "hash_prefix": "0a27633e454f16ff",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00027",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00027",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "404a189342be4c6e",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00082",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00082",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "2937ac6f26343bf0",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00137",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00137",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "cbab9d26a4fab835",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A3C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00026",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00026",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A3C",
+              "unified_view_code": "A3C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "501731a3ce324ad1",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A3C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00078",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00078",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A3C",
+              "unified_view_code": "A3C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "3a4f1c045eed21cd",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A3C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00130",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00130",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A3C",
+              "unified_view_code": "A3C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "7a1b7b184730fb3b",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00024",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00024",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "45fd47e061f3b90b",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00073",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00073",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        },
+        {
+          "hash_prefix": "0ec41261bf45e0f2",
+          "group_size": 2,
+          "splits_before": [
+            "test",
+            "train"
+          ],
+          "sources": [
+            "SegRWMA"
+          ],
+          "classes_before": [
+            "A4C"
+          ],
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00122",
+          "kept_split": "test",
+          "dropped": [
+            {
+              "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00122",
+              "split": "train",
+              "source_dataset": "SegRWMA",
+              "raw_view_label": "A4C",
+              "unified_view_code": "A4C"
+            }
+          ]
+        }
+      ],
+      "duplicates_removed": [
+        {
+          "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00027",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient103-2D-A4C/00027.png",
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00027",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00082",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient103-2D-A4C/00082.png",
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00082",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00137",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient103-2D-A4C/00137.png",
+          "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00137",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00026",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A3C/00026.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00026",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00078",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A3C/00078.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00078",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00130",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A3C",
+          "unified_view_code": "A3C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A3C/00130.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00130",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00024",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A4C/00024.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00024",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00073",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A4C/00073.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00073",
+          "reason_code": "exact_duplicate_content_hash"
+        },
+        {
+          "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00122",
+          "source_dataset": "SegRWMA",
+          "split": "train",
+          "raw_view_label": "A4C",
+          "unified_view_code": "A4C",
+          "media_relpath": "SegRWMA/images/patient27-2D-A4C/00122.png",
+          "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00122",
+          "reason_code": "exact_duplicate_content_hash"
+        }
+      ],
+      "note": "去重仅依据派生的抽帧/导出单图字节哈希；同一 cine 未抽中的帧或不同缩放/压缩无法被此审计覆盖。"
+    },
+    "summary": [
+      {
+        "source_dataset": "EV9V",
+        "reason_code": "psax_general_label_level_unspecified_in_ev9v_fine_taxonomy",
+        "count_desc": "269 个视频 / 37248 帧（EV9V 原始 PASA 类）",
+        "description": "EV9V 的 PSAX 划分较细：PMVLSA/PPMLSA/PMASA 分别对应二尖瓣/乳头肌/心尖水平，T1 的三个 PSAX 层面类别（PSAX_MV/PSAX_PM/PSAX_APICAL）即采用 EV9V 这套细分标签，EV9V 也是本数据集唯一提供 PSAX 细分层面的来源（其余四个来源不含 PSAX 样本）。EV9V 同时保留的 PASA 仅标为 Parasternal Short Axis View、未注明具体层面，无法确定属于哪一层，不能猜测归入任一层，也不另设 PSAX_GENERAL（闭集 10 类硬约束），因此排除 EV9V 的 PASA 切面，整视频排除、不进入任何具体 PSAX 类别。",
+        "status": "已核实但排除"
+      },
+      {
+        "source_dataset": "SegRWMA",
+        "reason_code": "not_2d_bmode_subset",
+        "count_desc": "LVO 567 序列 + MCE 568 序列（未纳入本轮 T1）",
+        "description": "实施说明 §3.1 限定 SegRWMA 仅使用 2D B-mode 子集并核验后使用；LVO（左室造影）与 MCE（心肌声学造影）非 2D B-mode，不纳入；另有 6 个非 2D 异常命名文件不涉及 2D 子集。",
+        "status": "已核实但排除"
+      },
+      {
+        "source_dataset": "EchoVQA",
+        "reason_code": "mixed_labels_license_unclear_upstream_unclear",
+        "count_desc": "14299 条映射（本地 own 图像 11473 张；withheld 2826 条）",
+        "description": "category 为切面+质量+结构可见性混合类（非 T1 10 类纯切面标签）；目录无 LICENSE；own 帧上游/授权链与患者键不明；VQA 对话由 GPT-4o 生成不得反推切面；官方 split 粒度不可核。全部隔离待核验，不进入正式 split。",
+        "status": "待核验/隔离",
+        "detail": {
+          "status": "isolated_unresolved_not_included",
+          "category_mapping_entries": 14299,
+          "category_counts_all": {
+            "A4C_Not_Good": 3501,
+            "Not_A4C": 751,
+            "A4C_Good": 7263,
+            "A4C_No_Atria": 500,
+            "A4C_No_RV": 498,
+            "Lung_Artifact": 409,
+            "A4C_No_Lateral": 343,
+            "A4C_Medium": 818,
+            "A2C_Good": 216
+          },
+          "local_images": 11473,
+          "local_images_source": {
+            "own": 11473
+          },
+          "local_present_categories": {
+            "A4C_Not_Good": 2754,
+            "A4C_Good": 7263,
+            "Lung_Artifact": 357,
+            "Not_A4C": 281,
+            "A4C_Medium": 818
+          },
+          "withheld_category_counts": {
+            "Not_A4C": 470,
+            "A4C_No_Atria": 500,
+            "A4C_No_RV": 498,
+            "A4C_No_Lateral": 343,
+            "Lung_Artifact": 52,
+            "A4C_Not_Good": 747,
+            "A2C_Good": 216
+          },
+          "license_files_found_in_dir": [],
+          "reasons": [
+            "label_granularity_mixed: category 为切面+图像质量+结构可见性混合类（A4C_Good/A4C_Medium/A4C_Not_Good/Not_A4C/Lung_Artifact 等），其中 A4C_Not_Good 的 QA 文本多为 Non-diagnostic view，Not_A4C/Lung_Artifact 不属于 T1 10 类；映射到 T1 单一解剖切面需猜测。",
+            "license_unclear: 目录内无 LICENSE 文件；README 仅说明 own 帧随发布提供，未给出可核验的再使用/再分发条款；echonet/camus 派生图像 withheld。",
+            "upstream_provenance_unclear: own 帧的采集来源与伦理/授权链未见说明；无患者 ID、无检查/患者关联键，官方 split 粒度无法核实为患者级，无法进行患者级隔离。",
+            "duplication_relationship_unknown: 与 EchoNet/CAMUS 等上游影像簇的重复关系仅能通过 image_reconstruction 追踪 withheld 派生帧；own 帧上游重复关系未知。",
+            "qa_labels_not_gold_views: README/generate.py 显示 VQA 对话由 GPT-4o 生成，QA 文本或模型输出不得反推或替代切面金标准。"
+          ]
+        }
+      },
+      {
+        "source_dataset": "被排除的非 T1 来源（本地其他阶段数据集）",
+        "reason_code": "no_gold_view_labels_or_weak_only",
+        "count_desc": "CardiacNet / EchoXFlow / RHD 等未纳入",
+        "description": "不在实施说明 §3.1 T1 首轮优先审计清单：CardiacNet 无逐样本切面标签（仅疾病分组与四腔分割待核）；EchoXFlow view_classifier_probabilities 为自动分类器预测（弱标签，不得充当金标准）；RHD 无逐样本切面标签且仅部分下载。均不进入 T1。",
+        "status": "未纳入（已有本地清点证据）"
+      },
+      {
+        "source_dataset": "构建期内容 QC（多来源）",
+        "reason_code": "blank_frame_and_exact_duplicate",
+        "count_desc": "空白/常数帧 42 条（{'SegRWMA': 42}）；内容哈希完全重复去除 9 条（{'SegRWMA': 9}）",
+        "description": "逐图灰度统计检出全黑/常数帧（max-min<=2 或 std<1 或 max<5），无解剖信息且跨患者/跨视图标签冲突 → 排除；SHA-256 完全相同的重复图像（含 SegRWMA 跨患者/跨切面同名序列上游重复）按 test>val>train、sample_id 最小保留 1 条，其余排除并记录 kept_sample_id。v1.1.0 起 CAMUS 从 half_sequence 重新抽帧（3,000 条），复核无空白帧、无内容哈希重复。",
+        "status": "已核实并排除"
+      }
+    ],
+    "excluded_sources_audit": {
+      "EchoVQA": {
+        "status": "isolated_unresolved_not_included",
+        "category_mapping_entries": 14299,
+        "category_counts_all": {
+          "A4C_Not_Good": 3501,
+          "Not_A4C": 751,
+          "A4C_Good": 7263,
+          "A4C_No_Atria": 500,
+          "A4C_No_RV": 498,
+          "Lung_Artifact": 409,
+          "A4C_No_Lateral": 343,
+          "A4C_Medium": 818,
+          "A2C_Good": 216
+        },
+        "local_images": 11473,
+        "local_images_source": {
+          "own": 11473
+        },
+        "local_present_categories": {
+          "A4C_Not_Good": 2754,
+          "A4C_Good": 7263,
+          "Lung_Artifact": 357,
+          "Not_A4C": 281,
+          "A4C_Medium": 818
+        },
+        "withheld_category_counts": {
+          "Not_A4C": 470,
+          "A4C_No_Atria": 500,
+          "A4C_No_RV": 498,
+          "A4C_No_Lateral": 343,
+          "Lung_Artifact": 52,
+          "A4C_Not_Good": 747,
+          "A2C_Good": 216
+        },
+        "license_files_found_in_dir": [],
+        "reasons": [
+          "label_granularity_mixed: category 为切面+图像质量+结构可见性混合类（A4C_Good/A4C_Medium/A4C_Not_Good/Not_A4C/Lung_Artifact 等），其中 A4C_Not_Good 的 QA 文本多为 Non-diagnostic view，Not_A4C/Lung_Artifact 不属于 T1 10 类；映射到 T1 单一解剖切面需猜测。",
+          "license_unclear: 目录内无 LICENSE 文件；README 仅说明 own 帧随发布提供，未给出可核验的再使用/再分发条款；echonet/camus 派生图像 withheld。",
+          "upstream_provenance_unclear: own 帧的采集来源与伦理/授权链未见说明；无患者 ID、无检查/患者关联键，官方 split 粒度无法核实为患者级，无法进行患者级隔离。",
+          "duplication_relationship_unknown: 与 EchoNet/CAMUS 等上游影像簇的重复关系仅能通过 image_reconstruction 追踪 withheld 派生帧；own 帧上游重复关系未知。",
+          "qa_labels_not_gold_views: README/generate.py 显示 VQA 对话由 GPT-4o 生成，QA 文本或模型输出不得反推或替代切面金标准。"
+        ]
+      }
+    }
+  },
+  "patient_overlap_audit": {
+    "summary": "仅 CAMUS、SegRWMA 本地可恢复患者键并验证/构造患者级划分；EV9V 本地无患者键（官方称患者级，无法独立复核）；EchoNet-Dynamic/LVH 本地无患者键（官方视频级划分）。跨来源患者身份重叠无法判定，记为未知。",
+    "per_source": {
+      "EV9V": {
+        "patient_id_recoverable": false,
+        "split_granularity": "video；官方声称 patient-level (504/72/127 patients)",
+        "video_cross_split_groups": 0,
+        "video_groups": 4869,
+        "exam_session_proxy_groups": 682,
+        "exam_session_proxy_cross_split": 0,
+        "conclusion": "本地仅能验证官方 split 下视频不跨 split；以会话时间戳代理检查跨 split=0。无法独立复核患者级隔离，不宣称已完成患者级去重。"
+      },
+      "CAMUS": {
+        "patient_id_recoverable": true,
+        "split_granularity": "patient (official 400/50/50)",
+        "patient_cross_split": 0,
+        "patients": 500,
+        "conclusion": "官方患者级划分，患者跨 split=0（已验证）。"
+      },
+      "SegRWMA": {
+        "patient_id_recoverable": true,
+        "split_granularity": "patient (self-defined 70/15/15, seed 20261227; 非官方)",
+        "patient_cross_split": 0,
+        "patients": 190,
+        "conclusion": "自建患者级划分，患者跨 split=0（已验证）；同一患者所有序列/帧同一 split。"
+      },
+      "EchoNet-Dynamic": {
+        "patient_id_recoverable": false,
+        "split_granularity": "video (official TRAIN/VAL/TEST)",
+        "video_cross_split": 0,
+        "videos": 10030,
+        "conclusion": "按官方视频级 split；无患者键，无法验证患者级隔离。"
+      },
+      "EchoNet-LVH": {
+        "patient_id_recoverable": false,
+        "split_granularity": "video (official train/val/test per video)",
+        "video_cross_split": 0,
+        "videos": 12000,
+        "conclusion": "按官方视频级 split；无患者键，无法验证患者级隔离。"
+      }
+    },
+    "cross_source_overlap": {
+      "status": "unknown",
+      "evidence": "各来源患者标识命名空间不同且 EV9V/EchoNet 无患者键；不同机构但无法排除同源/跨库患者重叠。",
+      "known_source_clusters": "EchoNet-Dynamic 与 EchoNet-LVH 同属 Stanford EchoNet 体系，患者交叉未排除；CAMUS 与 EchoVQA-camus 派生同源（EchoVQA 已隔离）；SegRWMA 与 CardiacNet/EchoCP 同发布者簇（未纳入）。",
+      "handling": "合并评测按来源分别报告（source-stratified）；不得将不同来源互称独立外部验证。"
+    },
+    "exact_duplicate_audit": {
+      "method": "SHA-256 over derived media file bytes (EV9V: original JPEG bytes; others: exported uint8 PNG)",
+      "before_dedupe": {
+        "total_extracted_samples": 85284,
+        "unique_hashes": 85242,
+        "duplicate_hash_groups": 9,
+        "groups_size_gt_2": 0,
+        "cross_split_duplicate_groups_before": 9,
+        "all_duplicate_groups_before": [
+          {
+            "hash_prefix": "0a27633e454f16ff",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00027",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00027",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "404a189342be4c6e",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00082",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00082",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "2937ac6f26343bf0",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient102-2D-A4C_f00137",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient103-2D-A4C_f00137",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "cbab9d26a4fab835",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A3C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00026",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00026",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A3C",
+                "unified_view_code": "A3C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "501731a3ce324ad1",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A3C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00078",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00078",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A3C",
+                "unified_view_code": "A3C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "3a4f1c045eed21cd",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A3C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A3C_f00130",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A3C_f00130",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A3C",
+                "unified_view_code": "A3C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "7a1b7b184730fb3b",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00024",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00024",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "45fd47e061f3b90b",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00073",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00073",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          },
+          {
+            "hash_prefix": "0ec41261bf45e0f2",
+            "group_size": 2,
+            "splits_before": [
+              "test",
+              "train"
+            ],
+            "sources": [
+              "SegRWMA"
+            ],
+            "classes_before": [
+              "A4C"
+            ],
+            "kept_sample_id": "T1_SegRWMA_patient26-2D-A4C_f00122",
+            "kept_split": "test",
+            "dropped": [
+              {
+                "sample_id": "T1_SegRWMA_patient27-2D-A4C_f00122",
+                "split": "train",
+                "source_dataset": "SegRWMA",
+                "raw_view_label": "A4C",
+                "unified_view_code": "A4C"
+              }
+            ]
+          }
+        ]
+      },
+      "removed_by_dedupe": 9,
+      "removed_blank_frames": 42,
+      "after_dedupe": {
+        "final_samples": 85233,
+        "unique_hashes": 85233,
+        "duplicate_hash_groups_remaining": 0,
+        "cross_split_duplicate_groups_remaining": 0
+      },
+      "note": "哈希相同只说明媒体文件字节重复，不等价于患者级去重；去重规则见 exclusions.build_time_content_qc。"
+    }
+  },
+  "quality_audit": {
+    "overall": "PASS",
+    "checks": [
+      {
+        "check": "schema_and_option_consistency",
+        "status": "PASS",
+        "detail": "samples=85233; schema_errors=0; duplicate_sample_id=0",
+        "examples": []
+      },
+      {
+        "check": "label_and_provenance",
+        "status": "PASS",
+        "detail": "PSAX_GENERAL_present=False; EV9V_PASA_present=False; all_samples_have_original_media=True"
+      },
+      {
+        "check": "counts_match_extraction_audits",
+        "status": "PASS",
+        "detail": {
+          "samples_by_source": {
+            "EV9V": 14607,
+            "CAMUS": 3000,
+            "SegRWMA": 1536,
+            "EchoNet-Dynamic": 30090,
+            "EchoNet-LVH": 36000
+          },
+          "extraction_expected": {
+            "EV9V": 14607,
+            "CAMUS": 3000,
+            "SegRWMA": 1536,
+            "EchoNet-Dynamic": 30090,
+            "EchoNet-LVH": 36000
+          }
+        }
+      },
+      {
+        "check": "image_paths_exist_readable_nonempty",
+        "status": "PASS",
+        "detail": "checked=85233; bad=0; size_mismatch=0; formats={'JPEG': 14607, 'PNG': 70626}; distinct_pixel_sizes=84; top_sizes={'112x112': 30090, '1024x768': 25254, '320x240': 14607, '800x600': 10854, '640x480': 1293, '630x519': 429, '551x454': 339, '512x422': 297}",
+        "examples": []
+      },
+      {
+        "check": "group_split_leakage",
+        "status": "PASS",
+        "detail": "groups=28101; cross_split_groups=0; EV9V_exam_session_proxy_groups=682; EV9V_session_proxy_cross_split=0",
+        "examples": []
+      },
+      {
+        "check": "exact_hash_duplicate_audit_after_dedup",
+        "status": "PASS",
+        "detail": "unique_hashes=85233; duplicate_hash_groups_remaining=0; cross_split_duplicate_groups_remaining=0",
+        "duplicate_groups_examples": []
+      },
+      {
+        "check": "answer_position_distribution_sanity_per_class",
+        "status": "PASS",
+        "detail": {
+          "train": {
+            "PLAX": {
+              "support": 34830,
+              "min": 3411,
+              "max": 3548,
+              "max_over_min": 1.04
+            },
+            "PMPALA": {
+              "support": 957,
+              "min": 72,
+              "max": 115,
+              "max_over_min": 1.597
+            },
+            "PSAX_MV": {
+              "support": 786,
+              "min": 62,
+              "max": 95,
+              "max_over_min": 1.532
+            },
+            "PSAX_PM": {
+              "support": 549,
+              "min": 41,
+              "max": 69,
+              "max_over_min": 1.683
+            },
+            "PSAX_APICAL": {
+              "support": 951,
+              "min": 72,
+              "max": 114,
+              "max_over_min": 1.583
+            },
+            "A4C": {
+              "support": 26547,
+              "min": 2511,
+              "max": 2732,
+              "max_over_min": 1.088
+            },
+            "A5C": {
+              "support": 651,
+              "min": 52,
+              "max": 78,
+              "max_over_min": 1.5
+            },
+            "SC4C": {
+              "support": 585,
+              "min": 43,
+              "max": 74,
+              "max_over_min": 1.721
+            },
+            "A2C": {
+              "support": 1542,
+              "min": 145,
+              "max": 165,
+              "max_over_min": 1.138
+            },
+            "A3C": {
+              "support": 369,
+              "min": 27,
+              "max": 48,
+              "max_over_min": 1.778
+            }
+          },
+          "val": {
+            "PLAX": {
+              "support": 4056,
+              "min": 381,
+              "max": 436,
+              "max_over_min": 1.144
+            },
+            "PMPALA": {
+              "support": 138,
+              "min": 9,
+              "max": 22,
+              "max_over_min": 2.444
+            },
+            "PSAX_MV": {
+              "support": 96,
+              "min": 4,
+              "max": 14,
+              "max_over_min": 3.5
+            },
+            "PSAX_PM": {
+              "support": 123,
+              "min": 6,
+              "max": 21,
+              "max_over_min": 3.5
+            },
+            "PSAX_APICAL": {
+              "support": 150,
+              "min": 11,
+              "max": 23,
+              "max_over_min": 2.091
+            },
+            "A4C": {
+              "support": 4539,
+              "min": 427,
+              "max": 476,
+              "max_over_min": 1.115
+            },
+            "A5C": {
+              "support": 87,
+              "min": 3,
+              "max": 15,
+              "max_over_min": 5.0
+            },
+            "SC4C": {
+              "support": 60,
+              "min": 1,
+              "max": 11,
+              "max_over_min": 11.0
+            },
+            "A2C": {
+              "support": 210,
+              "min": 8,
+              "max": 30,
+              "max_over_min": 3.75
+            },
+            "A3C": {
+              "support": 75,
+              "min": 3,
+              "max": 12,
+              "max_over_min": 4.0
+            }
+          },
+          "test": {
+            "PLAX": {
+              "support": 1854,
+              "min": 162,
+              "max": 213,
+              "max_over_min": 1.315
+            },
+            "PMPALA": {
+              "support": 264,
+              "min": 20,
+              "max": 38,
+              "max_over_min": 1.9
+            },
+            "PSAX_MV": {
+              "support": 150,
+              "min": 10,
+              "max": 21,
+              "max_over_min": 2.1
+            },
+            "PSAX_PM": {
+              "support": 168,
+              "min": 13,
+              "max": 22,
+              "max_over_min": 1.692
+            },
+            "PSAX_APICAL": {
+              "support": 216,
+              "min": 11,
+              "max": 33,
+              "max_over_min": 3.0
+            },
+            "A4C": {
+              "support": 4758,
+              "min": 438,
+              "max": 505,
+              "max_over_min": 1.153
+            },
+            "A5C": {
+              "support": 120,
+              "min": 7,
+              "max": 17,
+              "max_over_min": 2.429
+            },
+            "SC4C": {
+              "support": 105,
+              "min": 7,
+              "max": 15,
+              "max_over_min": 2.143
+            },
+            "A2C": {
+              "support": 219,
+              "min": 17,
+              "max": 31,
+              "max_over_min": 1.824
+            },
+            "A3C": {
+              "support": 78,
+              "min": 5,
+              "max": 12,
+              "max_over_min": 2.4
+            }
+          }
+        }
+      }
+    ],
+    "checks_passed": 7,
+    "checks_failed": 0,
+    "checks_warn": 0,
+    "manual_visual_verification": false,
+    "manual_visual_note": "未做系统性人工逐图医学复核；构建过程仅对每源少量样本做目视抽检（方向、切面外观、空白帧确认），不构成医学质量终审；自动 QC 覆盖 schema、路径、可读性、尺寸、哈希与来源审计一致性。"
+  },
+  "limitations": [
+    "EchoNet-Dynamic / EchoNet-LVH 切面为数据集级单一固定视图定义（官方数据页 + 项目数据卡），无逐样本人工切面标注列；帧级标签继承 cine 定义，属数据集定义级证据（B 级），不等同逐帧专家复核。",
+    "EV9V 本地无患者 ID：官方 split 按视频隔离且 README 声称患者级，但无法独立复核患者级隔离；仅能以检查会话时间戳代理验证跨 split=0。",
+    "EchoNet-Dynamic/LVH 无患者键，仅官方视频级划分；跨来源患者重叠未知，EchoNet-Dynamic 与 EchoNet-LVH 同属 Stanford 体系患者交叉未排除；评测应分来源分层报告。",
+    "SegRWMA 无官方 split，当前 train/val/test 为按患者 ID 自建（seed=20261227）；非官方划分，覆盖 2D B-mode 子集 194 患者/529 序列。",
+    "类别与来源不均衡：EchoNet 两源贡献绝大多数 PLAX/A4C；A3C 仅来自 SegRWMA；A5C/SC4C/PMPALA/PSAX_MV/PSAX_PM/PSAX_APICAL 仅来自 EV9V；未做复制/过采样平衡。",
+    "EchoVQA 全部条目隔离未纳入（混合标签、无 LICENSE、own 上游/患者键不明、QA 由 GPT-4o 生成）；不得从 QA 文本或模型输出反推切面。",
+    "PSAX 三层面类别（PSAX_MV/PSAX_PM/PSAX_APICAL）采用 EV9V 细分标签；EV9V 的 PASA 为未注层面的泛化 PSAX 类，已排除（269 视频 / 37,248 帧），详见 psax_label_source_and_exclusion_reason。",
+    "未做人工逐图医学复核；自动 QC 仅验证 schema、可读性、尺寸、哈希与来源审计一致性。",
+    "EV9V 原始 JPEG 为 320×240 带设备 UI 的帧；不同来源分辨率差异大（112×112 ～ 1181×973；CAMUS 内部 74 种、EchoNet-LVH 8 种、SegRWMA 2 种、EchoNet-Dynamic 固定 112×112、EV9V 固定 320×240），本数据集保留原始派生尺寸不做统一缩放；统一尺寸处理在下游 DataLoader/模型图像处理器中按等比例缩放+padding 实现，详见 downstream_preprocessing_protocol。",
+    "SegRWMA 上游数据存在内容缺陷：抽样帧中检出 42 张全黑/常数空白帧（跨患者/跨视图同哈希），以及 patient26↔27（A3C/A4C）与 patient102↔103（A4C）整段序列抽帧字节完全相同的疑似重复患者记录；已按内容哈希去重（保留 test 侧副本）并排除空白帧，但无法排除未被抽中帧的其他上游重复或患者 ID 错标。",
+    "CAMUS 采样口径（v1.1.0 更新）：从每位患者 2CH/4CH 的 half_sequence（ED→ES 收缩期多帧序列，T=10–42）按 uniform_center_k3 抽 3 帧，共 3,000 条（2CH 1,500 / 4CH 1,500）；不再单独纳入 ED/ES 静态帧（ED/ES 为 half_sequence 的首/尾帧，同时纳入会重复）。新 CAMUS 抽帧无空白帧、无哈希重复，与全库其他来源无哈希交叉重复；原静态帧上游 patient0033_4CH_ED↔patient0068_4CH_ED 同哈希问题不再影响本轮抽样。"
+  ],
+  "downstream_preprocessing_protocol": {
+    "status": "已确认原则；本数据集构建阶段不执行统一缩放，图像保持原始派生分辨率",
+    "principles": [
+      "原始图像保持不变：不覆盖、不重编码 derived_media 下图像，所有尺寸变换在读取后在线完成。",
+      "T1 的统一尺寸处理放在 DataLoader / 模型图像处理器中：数据集层不做 resize。",
+      "优先采用等比例缩放 + Padding，而不是直接拉伸或中心裁剪。",
+      "224、336、448 作为验证集对照实验的候选尺寸。",
+      "最终选择需要结合 Qwen3-VL 的视觉处理机制和精细切面分类结果。",
+      "保留来源分组评估，不能把统一分辨率等同于消除数据来源偏差。"
+    ],
+    "candidate_input_sizes": [
+      224,
+      336,
+      448
+    ],
+    "resize_policy": "aspect-preserving resize + padding（不直接拉伸、不中心裁剪）",
+    "selection_basis": "在 val 上对照 224/336/448；结合 Qwen3-VL 视觉 token/patch 网格与动态分辨率机制、10 类精细切面 Macro-F1、逐类 Recall 与混淆矩阵；test 仅用于最终冻结配置的一次性评测",
+    "evaluation_policy": "统一分辨率后仍按 source_dataset 分层报告 Accuracy / Macro-F1 / 逐类指标，不得把统一尺寸等同于消除来源域偏差",
+    "resolution_record": "counts.resolution_by_source 记录各来源原始派生分辨率分布（来自逐图像像素尺寸检测）"
+  },
+  "open_questions_for_user_or_physician": [
+    "是否需要人工抽检 EchoNet-Dynamic（A4C）/ EchoNet-LVH（PLAX）抽帧样本，确认无切面混杂或伪影帧影响；本轮未做人工视觉核验。",
+    "SegRWMA 自建患者级划分是否接受，或等待项目方提供/确认官方划分。",
+    "EchoVQA 若未来补齐 LICENSE/患者键与逐样本专家视图金标准，可另行审计加入；当前隔离。"
+  ],
+  "psax_label_source_and_exclusion_reason": {
+    "fine_grained_source_dataset": "EV9V",
+    "fine_grained_raw_to_unified": {
+      "PMVLSA": "PSAX_MV",
+      "PPMLSA": "PSAX_PM",
+      "PMASA": "PSAX_APICAL"
+    },
+    "other_sources_with_psax_fine_labels": [],
+    "note": "EV9V 的 PSAX 划分较细：PMVLSA（二尖瓣水平）→PSAX_MV、PPMLSA（乳头肌水平）→PSAX_PM、PMASA（心尖水平）→PSAX_APICAL；T1 的三个 PSAX 层面类别即采用 EV9V 的这套细分标签（EV9V 是本数据集唯一提供 PSAX 细分层面的来源，其余四个来源不含 PSAX 样本）。EV9V 同时保留的 PASA 仅标注为 Parasternal Short Axis View、未注明具体层面，无法确定属于上述哪一层面，不能猜测映射到任一层，也不另设 PSAX_GENERAL（闭集 10 类硬约束），因此排除 EV9V 的 PASA 切面（269 视频 / 37,248 帧）。",
+    "counts_excluded": {
+      "EV9V_PASA_videos": 269,
+      "EV9V_PASA_frames": 37248
+    }
+  },
+  "code_commit_or_version": "t1_view_classification_build_v1.2.0",
+  "code_sha256": "f854059687621647d810a7c17229dc0a6b24943793628fe097f7751426393322",
+  "build_timestamp": "2026-12-27T13:02:02+08:00"
+}

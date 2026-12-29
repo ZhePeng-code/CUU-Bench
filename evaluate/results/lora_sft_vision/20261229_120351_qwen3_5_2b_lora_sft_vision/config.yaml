@@ -1,0 +1,63 @@
+experiment:
+  group: lora_sft_vision
+  name: qwen3_5_2b_lora_sft_vision
+  experiment_id: null
+  seed: 0
+  results_root: /data/pz/CUU-Bench-Tasks/evaluate/results
+paths:
+  data_roots_config: /data/pz/CUU-Bench-Tasks/configs/data_roots.yaml
+  profile: linux
+  media_root_key: T1_MEDIA_ROOT
+  task_dir: /data/pz/CUU-Bench-Tasks/tasks/T1_VIEW_CLASSIFICATION
+  test_file: /data/pz/CUU-Bench-Tasks/tasks/T1_VIEW_CLASSIFICATION/data/test.jsonl
+  label_schema: /data/pz/CUU-Bench-Tasks/tasks/T1_VIEW_CLASSIFICATION/metadata/label_schema.json
+  dataset_info: /data/pz/CUU-Bench-Tasks/tasks/T1_VIEW_CLASSIFICATION/metadata/dataset_info.json
+  model_path: /data/pz/CUU-Bench-Tasks/train/experiments/lora_sft_vision/qwen3_5_2b_lora_sft_vision_merged
+  lora_path: null
+inference:
+  backend: vllm
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.75
+  max_model_len: 8192
+  max_tokens: 64
+  temperature: 0.0
+  top_p: 1.0
+  seed: 0
+  batch_size: 64
+  enable_thinking: false
+  allowed_local_media_path: /
+  prompt:
+    append_options: true
+    option_line_template: '{letter}. {text}'
+    instruction_suffix: ''
+evaluation:
+  label_source: label_schema
+  save_badcase_summary: true
+_config_path: /data/pz/CUU-Bench-Tasks/evaluate/config/baseline.yaml
+_project_root: /data/pz/CUU-Bench-Tasks
+_cli_overrides:
+  model_path: /data/pz/CUU-Bench-Tasks/train/experiments/lora_sft_vision/qwen3_5_2b_lora_sft_vision_merged
+  experiment_group: lora_sft_vision
+  experiment_name: qwen3_5_2b_lora_sft_vision
+resolved:
+  media_root: /data/pz/CUU-Bench-Tasks/derived_media/T1_VIEW_CLASSIFICATION
+  experiment_dir: /data/pz/CUU-Bench-Tasks/evaluate/results/lora_sft_vision/20261229_120351_qwen3_5_2b_lora_sft_vision
+  cli_overrides:
+    model_path: /data/pz/CUU-Bench-Tasks/train/experiments/lora_sft_vision/qwen3_5_2b_lora_sft_vision_merged
+    experiment_group: lora_sft_vision
+    experiment_name: qwen3_5_2b_lora_sft_vision
+code_version:
+  project_root: /data/pz/CUU-Bench-Tasks
+  evaluate_files_sha256:
+    evaluate/src/answer_parser.py: 04aaf19d7ac44a5f1e6a9a9fd37734c975f885ca0fe3f3e0780e0b91bda1031f
+    evaluate/src/badcase.py: a9e2ac626c3ab996e39064430685dfaa7c8fb57fddf8db292a903618caedd4b4
+    evaluate/src/data_loader.py: f6bd331e62f420d0030f048fc44dfc3e89742d2de199912a85fe26528c39733c
+    evaluate/src/evaluator.py: ecb4b820b8e9a1f3075f11bc881d834c45b854e381bdbe6c7e389d17bd3330d2
+    evaluate/src/inference.py: a89d9d970655e0d2315f3cabb9cf39292a5c990fed8796cfe728a045dae5d383
+    evaluate/src/metrics.py: 48164b197fc90cc361869ae95cc920582b55938169ed856ceb0ce392342c8bf8
+    evaluate/src/model_loader.py: 6b4d0da6f92fd2c381b41777d86d2be9afd9676edf8ccbb0d3c69ce3760818a7
+    evaluate/src/visualization.py: d6001a1348bf201873acf60f37c7ad00ec1b155e390b7ff30c73f0da3a4d72b7
+    evaluate/config/baseline.yaml: 09ea6b8d0870649f53980e714d9d81acd56c3b970c6c285a93bfc1f232211503
+  git_commit: null
+evaluated_at: '2026-12-29T12:03:51.922816+08:00'

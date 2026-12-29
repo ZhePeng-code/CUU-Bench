@@ -1,0 +1,91 @@
+{
+  "task_id": "LV_GEOMETRY_MEASUREMENT",
+  "stage": "Stage 1",
+  "sources": [
+    "EchoNet-LVH"
+  ],
+  "counts": {
+    "raw_rows": 46699,
+    "valid_rows": 46650,
+    "invalid_rows": 49,
+    "invalid_by_column": {
+      "Frames": 12,
+      "FPS": 37
+    },
+    "videos_total": 12000,
+    "videos_valid": 11987,
+    "videos_excluded": 13,
+    "samples": 23189,
+    "by_split": {
+      "train": 20233,
+      "val": 2273,
+      "test": 683
+    },
+    "by_phase": {
+      "ED": 11882,
+      "ES": 11307
+    },
+    "group_size_dist": {
+      "1": 11403,
+      "2": 111,
+      "3": 11675
+    },
+    "calc_counts": {
+      "IVSd": 11743,
+      "LVIDd": 11794,
+      "LVPWd": 11733,
+      "LVIDs": 11302,
+      "IVSs": 32,
+      "LVPWs": 46
+    }
+  },
+  "checks": {
+    "valid_videos_in_zip": 11987,
+    "valid_videos_not_in_zip": 0,
+    "video_multi_split": 0,
+    "duplicate_video_calc_frame": 0,
+    "same_video_frame_both_phase": 0,
+    "keypoint_x_min": 0.137695,
+    "keypoint_x_max": 0.73375,
+    "keypoint_y_min": 0.208333,
+    "keypoint_y_max": 0.910156
+  },
+  "value_mm_ranges": {
+    "IVSd": {
+      "min": 3.3148,
+      "max": 33.702,
+      "median": 10.0485
+    },
+    "LVIDd": {
+      "min": 10.3307,
+      "max": 103.2159,
+      "median": 46.0986
+    },
+    "LVPWd": {
+      "min": 3.7409,
+      "max": 33.7645,
+      "median": 9.8803
+    },
+    "LVIDs": {
+      "min": 10.1613,
+      "max": 98.8373,
+      "median": 31.0882
+    },
+    "IVSs": {
+      "min": 9.7648,
+      "max": 25.607,
+      "median": 14.9655
+    },
+    "LVPWs": {
+      "min": 7.1206,
+      "max": 26.9377,
+      "median": 14.1254
+    }
+  },
+  "limits": [
+    "CalcValue 单位未在本地数据说明标注；按 cm → mm（×10）换算，属 provisional，待数据提供方/医生确认；保留脱敏原始值副本以便复核。",
+    "12 行 Frames 字段为疑似 PHI 非数值字符串（3 视频，所有行被排除）；另有 37 行 FPS 为空（10 视频）；合计 49 行 / 13 视频被排除，未进入样本。",
+    "同一 (视频, Calc) 存在 282 组跨帧重复测量（不同 Frame/数值），本构建按 (视频, 相位, 帧) 分组保留为独立样本，不用平均替代。",
+    "HashedFileName 无患者键：官方 split 为视频级；无法本地复核患者级隔离。"
+  ]
+}
